@@ -1,0 +1,7 @@
+# Leave development files out of the archives GitHub builds, which are the update packages.
+/.editorconfig export-ignore
+/.github export-ignore
+/.gitattributes export-ignore
+/.vscode export-ignore
+/phpcs.xml export-ignore
+/.gitignore export-ignore

@@ -45,6 +45,18 @@ These post meta fields are protected, so they don't show in the Custom Fields bo
 - `shp_seo_open_graph` (`array $tags, array $data`): the Open Graph tags as `property => content`. A tag with empty content is left out.
 - `shp_seo_schema` (`array $schema`): the JSON-LD on the front page. Return an empty array to leave it out.
 
+## Updates and releases
+
+- **Updates:** the plugin updates itself from this repository, through WordPress's own plugin updates (`src/Updater.php`). The repository comes from the `Update URI` header. The highest version tag (`1.2.3`) is offered as the update, and GitHub's source archive of the tag is the update package.
+- **Token:** the repository is public, so no token is needed. If the GitHub API's limit for unauthenticated requests becomes a problem on shared hosting, define `SHP_SEO_GITHUB_TOKEN` in `wp-config.php`.
+- **Release ZIP:** for each version tag, the action in `.github/workflows/release.yml` builds `shp-seo.zip` and attaches it to a GitHub release. It contains the plugin in a folder named `shp-seo`, so it can be uploaded under Plugins > Add New > Upload. The action fails if the `Version:` header doesn't match the tag.
+- **Releasing a version:**
+	1. Start a git flow release.
+	2. Bump `Version:` in `shp-seo.php`.
+	3. Finish the release.
+	4. Push `main` and `develop`.
+	5. Push the tag on its own (`git push origin 1.2.3`). If it goes up in the same push as the branches, the action doesn't run.
+
 ## Development
 
 - There is no build step. The editor panel (`assets/scripts/editor.js`) uses the `wp.*` globals.

@@ -12,6 +12,7 @@
  * Requires at least: 6.9
  * Requires PHP:      8.3
  * Tested up to:      7.1
+ * Update URI:        https://github.com/SayHelloGmbH/shp-seo
  */
 
 if (! defined('ABSPATH')) {
@@ -53,3 +54,9 @@ spl_autoload_register(function ($class) {
 
 $shp_seo = new Shp\Seo\Plugin();
 $shp_seo->run(__FILE__);
+
+// Updates from the GitHub repository in the "Update URI" header. Not needed
+// for normal page views, so the plugin header isn't read there.
+if (is_admin() || wp_doing_cron() || (defined('WP_CLI') && WP_CLI)) {
+	(new Shp\Seo\Updater(__FILE__))->run();
+}

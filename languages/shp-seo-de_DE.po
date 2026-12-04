@@ -1,11 +1,16 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Say Hello SEO 1.0.0\n"
-"Language: de_DE\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de_DE\n"
+"Language-Team: \n"
+"Last-Translator: \n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-04T17:24:29+00:00\n"
+"POT-Creation-Date: 2026-12-04T17:06:22+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: Say Hello SEO 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
 "X-Domain: shp-seo\n"
 
 #. Plugin Name of the plugin
@@ -13,10 +18,25 @@ msgstr ""
 msgid "Say Hello SEO"
 msgstr "Say Hello SEO"
 
+#. Plugin URI of the plugin
+#: shp-seo.php:5
+msgid "https://github.com/SayHelloGmbH/shp-seo"
+msgstr ""
+
 #. Description of the plugin
 #: shp-seo.php:6
 msgid "A lean SEO plugin: an SEO title, meta description and social image for each page, Open Graph tags and structured data for the website."
 msgstr "Ein schlankes SEO-Plugin: SEO-Titel, Meta-Beschreibung und Social-Media-Bild für jede Seite, Open-Graph-Tags und strukturierte Daten für die Website."
+
+#. Author of the plugin
+#: shp-seo.php:7
+msgid "Say Hello GmbH"
+msgstr ""
+
+#. Author URI of the plugin
+#: shp-seo.php:8
+msgid "https://sayhello.ch/"
+msgstr ""
 
 #: src/Package/Settings.php:58
 msgid "Description of the website"
@@ -79,6 +99,10 @@ msgstr "WordPress ergänzt den Titel der Startseite um den Untertitel (Einstellu
 #, php-format
 msgid "Say Hello SEO does nothing while %s is active."
 msgstr "Say Hello SEO ist ausgeschaltet, solange %s aktiv ist."
+
+#: src/Updater.php:182
+msgid "The update could not be moved into the plugin folder."
+msgstr "Das Update konnte nicht in den Plugin-Ordner verschoben werden."
 
 #. translators: 1: number of characters, 2: recommended maximum
 #: assets/scripts/editor.js:25
