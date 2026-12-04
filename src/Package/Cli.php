@@ -22,8 +22,8 @@ class Cli
 	/**
 	 * Copies the SEO data of Yoast SEO into this plugin.
 	 *
-	 * Copies the SEO title, meta description and social image of each post,
-	 * and the description of the website, the default social image and the
+	 * Copies the SEO title, meta description, social image and noindex
+	 * setting of each post, and the description of the website, the default social image and the
 	 * logo from Yoast's settings. Yoast's variables (%%title%%, %%sep%% and so
 	 * on) are replaced with their values. Yoast's data isn't changed.
 	 *

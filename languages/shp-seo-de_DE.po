@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-04T18:29:36+00:00\n"
+"PO-Revision-Date: 2026-12-04T18:29:38+00:00\n"
 "POT-Creation-Date: 2026-12-04T17:06:22+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Say Hello SEO 1.1.0\n"
@@ -38,100 +38,108 @@ msgstr ""
 msgid "https://sayhello.ch/"
 msgstr ""
 
-#: src/Migration/Yoast.php:133
+#: src/Migration/Yoast.php:134
 msgid "Will be copied"
 msgstr "Wird übernommen"
 
-#: src/Migration/Yoast.php:133
+#: src/Migration/Yoast.php:134
 msgid "Copied"
 msgstr "Übernommen"
 
-#: src/Migration/Yoast.php:134
+#: src/Migration/Yoast.php:135
 msgid "Kept: already has a value"
 msgstr "Beibehalten: hat bereits einen Wert"
 
-#: src/Migration/Yoast.php:135
+#: src/Migration/Yoast.php:136
 msgid "Skipped: same as the default"
 msgstr "Übersprungen: gleich wie der Standard"
 
-#: src/Migration/Yoast.php:136
+#: src/Migration/Yoast.php:137
 msgid "Skipped: empty"
 msgstr "Übersprungen: leer"
 
-#: src/Migration/Yoast.php:137
+#: src/Migration/Yoast.php:138
 msgid "Skipped: already copied"
 msgstr "Übersprungen: bereits übernommen"
 
-#: src/Migration/Yoast.php:149
+#: src/Migration/Yoast.php:150
 #: assets/scripts/editor.js:103
 msgid "SEO title"
 msgstr "SEO-Titel"
 
-#: src/Migration/Yoast.php:150
+#: src/Migration/Yoast.php:151
 #: assets/scripts/editor.js:112
 msgid "Meta description"
 msgstr "Meta-Beschreibung"
 
-#: src/Migration/Yoast.php:151
+#: src/Migration/Yoast.php:152
 #: assets/scripts/editor.js:40
 msgid "Social image"
 msgstr "Social-Media-Bild"
 
-#: src/Migration/Yoast.php:152
+#: src/Migration/Yoast.php:153
+#: assets/scripts/editor.js:94
+msgid "Exclude from search"
+msgstr "Von Suche ausschliessen"
+
+#: src/Migration/Yoast.php:154
 #: src/Package/Settings.php:90
 msgid "Description of the website"
 msgstr "Beschreibung der Website"
 
-#: src/Migration/Yoast.php:153
+#: src/Migration/Yoast.php:155
 #: src/Package/Settings.php:91
 msgid "Default social image"
 msgstr "Standard-Social-Media-Bild"
 
-#: src/Migration/Yoast.php:154
+#: src/Migration/Yoast.php:156
 #: src/Package/Settings.php:95
 msgid "Logo"
 msgstr "Logo"
 
-#: src/Migration/Yoast.php:155
+#: src/Migration/Yoast.php:157
 #: src/Package/Settings.php:117
 msgid "Name of the publisher"
 msgstr "Name des Herausgebers"
 
-#: src/Migration/Yoast.php:156
+#: src/Migration/Yoast.php:158
 #: src/Package/Settings.php:130
 msgid "Facebook page"
 msgstr "Facebook-Seite"
 
-#: src/Migration/Yoast.php:354
+#: src/Migration/Yoast.php:314
+msgctxt "Value in the migration report"
+msgid "Yes (noindex in Yoast)"
+msgstr "Ja (noindex in Yoast)"
+
+#: src/Migration/Yoast.php:381
 msgid "In Yoast, the website belongs to a person. The publisher was not copied: set it in the SEO settings."
 msgstr "In Yoast gehört die Website einer Person. Der Herausgeber wurde nicht übernommen: Lege ihn in den SEO-Einstellungen fest."
 
-#: src/Migration/Yoast.php:368
+#: src/Migration/Yoast.php:395
 msgid "The SEO title of the front page (a list of posts) was not copied: this plugin uses the name of the website there."
 msgstr "Der SEO-Titel der Startseite (eine Liste von Beiträgen) wurde nicht übernommen: Dieses Plugin verwendet dort den Namen der Website."
 
-#: src/Migration/Yoast.php:392
-#: src/Package/MigrationPage.php:224
+#: src/Migration/Yoast.php:419
+#: src/Package/MigrationPage.php:225
 msgid "Settings"
 msgstr "Einstellungen"
 
-#. translators: %d: number of posts
-#: src/Migration/Yoast.php:417
+#. translators: %s: name of the post type, e.g. "Pages"
+#: src/Migration/Yoast.php:452
 #, php-format
-msgid "%d post is set to noindex in Yoast. This was not copied, because “Exclude from search” also hides a post from the site search: set it there if needed."
-msgid_plural "%d posts are set to noindex in Yoast. This was not copied, because “Exclude from search” also hides a post from the site search: set it there if needed."
-msgstr[0] "%d Beitrag ist in Yoast auf noindex gesetzt. Das wurde nicht übernommen, weil «Von Suche ausschliessen» einen Beitrag auch aus der Suche der Website entfernt: Setze es dort, falls nötig."
-msgstr[1] "%d Beiträge sind in Yoast auf noindex gesetzt. Das wurde nicht übernommen, weil «Von Suche ausschliessen» einen Beitrag auch aus der Suche der Website entfernt: Setze es dort, falls nötig."
+msgid "In Yoast’s settings, all “%s” are set to noindex. This was not copied: set “Exclude from search” on each one if needed."
+msgstr "In den Einstellungen von Yoast sind alle «%s» auf noindex gesetzt. Das wurde nicht übernommen: Setze bei Bedarf «Von Suche ausschliessen» bei den einzelnen Einträgen."
 
 #. translators: %d: number of posts
-#: src/Migration/Yoast.php:425
+#: src/Migration/Yoast.php:460
 #, php-format
 msgid "%d post has its own canonical URL in Yoast. This plugin uses the URL WordPress gives the post."
 msgid_plural "%d posts have their own canonical URL in Yoast. This plugin uses the URL WordPress gives each post."
 msgstr[0] "%d Beitrag hat in Yoast eine eigene kanonische URL. Dieses Plugin verwendet die URL, die WordPress dem Beitrag gibt."
 msgstr[1] "%d Beiträge haben in Yoast eine eigene kanonische URL. Dieses Plugin verwendet die URL, die WordPress jedem Beitrag gibt."
 
-#: src/Migration/Yoast.php:431
+#: src/Migration/Yoast.php:466
 msgid "Yoast has SEO data for categories or tags. This plugin uses the description of the category or tag, so this data was not copied."
 msgstr "Yoast hat SEO-Daten für Kategorien oder Schlagwörter. Dieses Plugin verwendet die Beschreibung der Kategorie oder des Schlagworts, darum wurden diese Daten nicht übernommen."
 
@@ -227,8 +235,8 @@ msgid "Sorry, you are not allowed to do this."
 msgstr "Du darfst dies leider nicht tun."
 
 #: src/Package/MigrationPage.php:113
-msgid "Copies the SEO title, meta description and social image of each page and post from Yoast SEO, and the description of the website, the default social image and the logo from its settings. Yoast’s variables, such as %%title%% or %%sitename%%, are replaced with their values."
-msgstr "Übernimmt SEO-Titel, Meta-Beschreibung und Social-Media-Bild jeder Seite und jedes Beitrags aus Yoast SEO, sowie die Beschreibung der Website, das Standard-Social-Media-Bild und das Logo aus dessen Einstellungen. Variablen von Yoast wie %%title%% oder %%sitename%% werden durch ihre Werte ersetzt."
+msgid "Copies the SEO title, meta description, social image and noindex setting of each page and post from Yoast SEO, and the description of the website, the default social image and the logo from its settings. Yoast’s variables, such as %%title%% or %%sitename%%, are replaced with their values."
+msgstr "Übernimmt SEO-Titel, Meta-Beschreibung, Social-Media-Bild und noindex-Einstellung jeder Seite und jedes Beitrags aus Yoast SEO, sowie die Beschreibung der Website, das Standard-Social-Media-Bild und das Logo aus dessen Einstellungen. Variablen von Yoast wie %%title%% oder %%sitename%% werden durch ihre Werte ersetzt."
 
 #: src/Package/MigrationPage.php:114
 msgid "Yoast’s data isn’t changed or deleted, so the migration can be repeated. Yoast SEO can still be active while it runs. Deactivate it afterwards."
@@ -268,12 +276,12 @@ msgctxt "Column of the migration report"
 msgid "Page or post"
 msgstr "Seite oder Beitrag"
 
-#: src/Package/MigrationPage.php:227
+#: src/Package/MigrationPage.php:228
 msgctxt "Column of the migration report"
 msgid "Setting"
 msgstr "Einstellung"
 
-#: src/Package/MigrationPage.php:228
+#: src/Package/MigrationPage.php:229
 msgctxt "Column of the migration report"
 msgid "Value"
 msgstr "Wert"
@@ -434,10 +442,6 @@ msgstr "Bild ersetzen"
 #: assets/scripts/editor.js:58
 msgid "Remove"
 msgstr "Entfernen"
-
-#: assets/scripts/editor.js:94
-msgid "Exclude from search"
-msgstr "Von Suche ausschliessen"
 
 #: assets/scripts/editor.js:95
 msgid "Not shown in the search of this website, set to noindex for search engines and left out of the sitemap."

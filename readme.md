@@ -52,7 +52,7 @@ wp shp-seo migrate-yoast --overwrite # also replace values which are already set
 
 `--format=table|csv|json|yaml` sets the format of the list.
 
-- **Copied from each post:** the SEO title, the meta description and the social image. If there is no Open Graph image, the X image is used.
+- **Copied from each post:** the SEO title, the meta description and the social image. If there is no Open Graph image, the X image is used. A post set to noindex in Yoast gets "Exclude from search", which also leaves it out of the site search and the sitemap.
 - **Copied from Yoast's settings:**
 	- the description of the front page, which becomes the description of the website
 	- the default social image
@@ -64,7 +64,7 @@ wp shp-seo migrate-yoast --overwrite # also replace values which are already set
 	- titles which are only the default, such as page title, separator and site name
 	- social images which are the same as the featured image
 	- values already set in this plugin, unless `--overwrite` is used
-- **Not copied, and listed in the report instead:** noindex settings, canonical URLs, Yoast's data for categories and tags, and the title of a front page that is a list of posts.
+- **Not copied, and listed in the report instead:** noindex for a whole post type in Yoast's settings, canonical URLs, Yoast's data for categories and tags, and the title of a front page that is a list of posts.
 - **Yoast's own data:** it is never changed or deleted. The migration can be repeated, and it also works while Yoast SEO is active, so run it first and deactivate Yoast afterwards.
 
 ## Data

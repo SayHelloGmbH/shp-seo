@@ -8,7 +8,8 @@ use WP_Post;
 
 /**
  * Copies the SEO data of Yoast SEO into this plugin: the SEO title, meta
- * description and social image of each post, and the description of the
+ * description and social image of each post, its noindex setting (as
+ * "Exclude from search"), and the description of the
  * website, the default social image and the logo from Yoast's settings.
  *
  * Yoast's data is only read, never changed or deleted, so the migration can
@@ -149,6 +150,7 @@ class Yoast
 			'title' => __('SEO title', 'shp-seo'),
 			'description' => __('Meta description', 'shp-seo'),
 			'image' => __('Social image', 'shp-seo'),
+			'exclude' => __('Exclude from search', 'shp-seo'),
 			'setting_description' => __('Description of the website', 'shp-seo'),
 			'setting_image' => __('Default social image', 'shp-seo'),
 			'setting_logo' => __('Logo', 'shp-seo'),
@@ -158,7 +160,7 @@ class Yoast
 	}
 
 	/**
-	 * Title, description and image of every post which has them in Yoast
+	 * Title, description, image and noindex of every post which has them in Yoast
 	 *
 	 * @return void
 	 */
@@ -172,7 +174,7 @@ class Yoast
 			return;
 		}
 
-		$keys = [self::META_TITLE, self::META_DESCRIPTION, self::META_IMAGE_ID, self::META_IMAGE, self::META_TWITTER_IMAGE_ID];
+		$keys = [self::META_TITLE, self::META_DESCRIPTION, self::META_IMAGE_ID, self::META_IMAGE, self::META_TWITTER_IMAGE_ID, self::META_NOINDEX];
 		$key_placeholders = implode(',', array_fill(0, count($keys), '%s'));
 		$type_placeholders = implode(',', array_fill(0, count($post_types), '%s'));
 
@@ -225,6 +227,11 @@ class Yoast
 				// The featured image is used anyway, so there is no need to set it twice
 				$status = $image_id === (int) get_post_thumbnail_id($post) ? self::STATUS_DEFAULT : null;
 				$this->setPostMeta($post, 'image', Plugin::META_IMAGE, $image_id, $status);
+			}
+
+			// Yoast saves 1 for noindex, 2 for index and 0 for the default of the post type
+			if (($meta[self::META_NOINDEX] ?? '') === '1') {
+				$this->setPostMeta($post, 'exclude', Plugin::META_EXCLUDE, true, null);
 			}
 		}
 	}
@@ -285,9 +292,29 @@ class Yoast
 			'id' => $post->ID,
 			'object' => $post->post_title !== '' ? $post->post_title : sprintf('#%d', $post->ID),
 			'field' => $field,
-			'value' => $field === 'image' ? $this->imageLabel((int) $value) : (string) $value,
+			'value' => $this->postValueLabel($field, $value),
 			'status' => $status,
 		];
+	}
+
+	/**
+	 * The value of a post field, for the report
+	 *
+	 * @param string $field
+	 * @param string|int|bool $value
+	 * @return string
+	 */
+	private function postValueLabel(string $field, $value): string
+	{
+		if ($field === 'image') {
+			return $this->imageLabel((int) $value);
+		}
+
+		if ($field === 'exclude') {
+			return _x('Yes (noindex in Yoast)', 'Value in the migration report', 'shp-seo');
+		}
+
+		return (string) $value;
 	}
 
 	/**
@@ -407,15 +434,23 @@ class Yoast
 	{
 		global $wpdb;
 
-		$noindex = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(DISTINCT post_id) FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = '1'", self::META_NOINDEX));
 		$canonical = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(DISTINCT post_id) FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value != ''", self::META_CANONICAL));
 		$terms = (array) get_option('wpseo_taxonomy_meta', []);
 
-		if ($noindex) {
+		// noindex for a whole post type, in Yoast's settings
+		$titles = (array) get_option('wpseo_titles', []);
+
+		foreach (Plugin::postTypes() as $post_type) {
+			if (empty($titles["noindex-{$post_type}"])) {
+				continue;
+			}
+
+			$object = get_post_type_object($post_type);
+
 			$this->notes[] = sprintf(
-				/* translators: %d: number of posts */
-				_n('%d post is set to noindex in Yoast. This was not copied, because “Exclude from search” also hides a post from the site search: set it there if needed.', '%d posts are set to noindex in Yoast. This was not copied, because “Exclude from search” also hides a post from the site search: set it there if needed.', $noindex, 'shp-seo'),
-				$noindex
+				/* translators: %s: name of the post type, e.g. "Pages" */
+				__('In Yoast’s settings, all “%s” are set to noindex. This was not copied: set “Exclude from search” on each one if needed.', 'shp-seo'),
+				$object ? $object->labels->name : $post_type
 			);
 		}
 

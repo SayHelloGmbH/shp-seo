@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T18:29:36+00:00\n"
+"POT-Creation-Date: 2026-12-04T18:29:37+00:00\n"
 "Project-Id-Version: Say Hello SEO 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shp-seo\n"
 "X-Domain: shp-seo\n"
@@ -39,100 +39,108 @@ msgstr ""
 msgid "https://sayhello.ch/"
 msgstr ""
 
-#: src/Migration/Yoast.php:133
+#: src/Migration/Yoast.php:134
 msgid "Will be copied"
 msgstr ""
 
-#: src/Migration/Yoast.php:133
+#: src/Migration/Yoast.php:134
 msgid "Copied"
 msgstr ""
 
-#: src/Migration/Yoast.php:134
+#: src/Migration/Yoast.php:135
 msgid "Kept: already has a value"
 msgstr ""
 
-#: src/Migration/Yoast.php:135
+#: src/Migration/Yoast.php:136
 msgid "Skipped: same as the default"
 msgstr ""
 
-#: src/Migration/Yoast.php:136
+#: src/Migration/Yoast.php:137
 msgid "Skipped: empty"
 msgstr ""
 
-#: src/Migration/Yoast.php:137
+#: src/Migration/Yoast.php:138
 msgid "Skipped: already copied"
 msgstr ""
 
-#: src/Migration/Yoast.php:149
+#: src/Migration/Yoast.php:150
 #: assets/scripts/editor.js:103
 msgid "SEO title"
 msgstr ""
 
-#: src/Migration/Yoast.php:150
+#: src/Migration/Yoast.php:151
 #: assets/scripts/editor.js:112
 msgid "Meta description"
 msgstr ""
 
-#: src/Migration/Yoast.php:151
+#: src/Migration/Yoast.php:152
 #: assets/scripts/editor.js:40
 msgid "Social image"
 msgstr ""
 
-#: src/Migration/Yoast.php:152
+#: src/Migration/Yoast.php:153
+#: assets/scripts/editor.js:94
+msgid "Exclude from search"
+msgstr ""
+
+#: src/Migration/Yoast.php:154
 #: src/Package/Settings.php:90
 msgid "Description of the website"
 msgstr ""
 
-#: src/Migration/Yoast.php:153
+#: src/Migration/Yoast.php:155
 #: src/Package/Settings.php:91
 msgid "Default social image"
 msgstr ""
 
-#: src/Migration/Yoast.php:154
+#: src/Migration/Yoast.php:156
 #: src/Package/Settings.php:95
 msgid "Logo"
 msgstr ""
 
-#: src/Migration/Yoast.php:155
+#: src/Migration/Yoast.php:157
 #: src/Package/Settings.php:117
 msgid "Name of the publisher"
 msgstr ""
 
-#: src/Migration/Yoast.php:156
+#: src/Migration/Yoast.php:158
 #: src/Package/Settings.php:130
 msgid "Facebook page"
 msgstr ""
 
-#: src/Migration/Yoast.php:354
+#: src/Migration/Yoast.php:314
+msgctxt "Value in the migration report"
+msgid "Yes (noindex in Yoast)"
+msgstr ""
+
+#: src/Migration/Yoast.php:381
 msgid "In Yoast, the website belongs to a person. The publisher was not copied: set it in the SEO settings."
 msgstr ""
 
-#: src/Migration/Yoast.php:368
+#: src/Migration/Yoast.php:395
 msgid "The SEO title of the front page (a list of posts) was not copied: this plugin uses the name of the website there."
 msgstr ""
 
-#: src/Migration/Yoast.php:392
-#: src/Package/MigrationPage.php:224
+#: src/Migration/Yoast.php:419
+#: src/Package/MigrationPage.php:225
 msgid "Settings"
 msgstr ""
 
-#. translators: %d: number of posts
-#: src/Migration/Yoast.php:417
+#. translators: %s: name of the post type, e.g. "Pages"
+#: src/Migration/Yoast.php:452
 #, php-format
-msgid "%d post is set to noindex in Yoast. This was not copied, because “Exclude from search” also hides a post from the site search: set it there if needed."
-msgid_plural "%d posts are set to noindex in Yoast. This was not copied, because “Exclude from search” also hides a post from the site search: set it there if needed."
-msgstr[0] ""
-msgstr[1] ""
+msgid "In Yoast’s settings, all “%s” are set to noindex. This was not copied: set “Exclude from search” on each one if needed."
+msgstr ""
 
 #. translators: %d: number of posts
-#: src/Migration/Yoast.php:425
+#: src/Migration/Yoast.php:460
 #, php-format
 msgid "%d post has its own canonical URL in Yoast. This plugin uses the URL WordPress gives the post."
 msgid_plural "%d posts have their own canonical URL in Yoast. This plugin uses the URL WordPress gives each post."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Migration/Yoast.php:431
+#: src/Migration/Yoast.php:466
 msgid "Yoast has SEO data for categories or tags. This plugin uses the description of the category or tag, so this data was not copied."
 msgstr ""
 
@@ -228,7 +236,7 @@ msgid "Sorry, you are not allowed to do this."
 msgstr ""
 
 #: src/Package/MigrationPage.php:113
-msgid "Copies the SEO title, meta description and social image of each page and post from Yoast SEO, and the description of the website, the default social image and the logo from its settings. Yoast’s variables, such as %%title%% or %%sitename%%, are replaced with their values."
+msgid "Copies the SEO title, meta description, social image and noindex setting of each page and post from Yoast SEO, and the description of the website, the default social image and the logo from its settings. Yoast’s variables, such as %%title%% or %%sitename%%, are replaced with their values."
 msgstr ""
 
 #: src/Package/MigrationPage.php:114
@@ -269,12 +277,12 @@ msgctxt "Column of the migration report"
 msgid "Page or post"
 msgstr ""
 
-#: src/Package/MigrationPage.php:227
+#: src/Package/MigrationPage.php:228
 msgctxt "Column of the migration report"
 msgid "Setting"
 msgstr ""
 
-#: src/Package/MigrationPage.php:228
+#: src/Package/MigrationPage.php:229
 msgctxt "Column of the migration report"
 msgid "Value"
 msgstr ""
@@ -434,10 +442,6 @@ msgstr ""
 
 #: assets/scripts/editor.js:58
 msgid "Remove"
-msgstr ""
-
-#: assets/scripts/editor.js:94
-msgid "Exclude from search"
 msgstr ""
 
 #: assets/scripts/editor.js:95

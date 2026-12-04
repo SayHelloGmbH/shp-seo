@@ -110,7 +110,7 @@ class MigrationPage
 		<div class="wrap">
 			<h1><?php echo esc_html(get_admin_page_title()); ?></h1>
 
-			<p><?php esc_html_e('Copies the SEO title, meta description and social image of each page and post from Yoast SEO, and the description of the website, the default social image and the logo from its settings. Yoast’s variables, such as %%title%% or %%sitename%%, are replaced with their values.', 'shp-seo'); ?></p>
+			<p><?php esc_html_e('Copies the SEO title, meta description, social image and noindex setting of each page and post from Yoast SEO, and the description of the website, the default social image and the logo from its settings. Yoast’s variables, such as %%title%% or %%sitename%%, are replaced with their values.', 'shp-seo'); ?></p>
 			<p><?php esc_html_e('Yoast’s data isn’t changed or deleted, so the migration can be repeated. Yoast SEO can still be active while it runs. Deactivate it afterwards.', 'shp-seo'); ?></p>
 
 			<?php if (! Yoast::hasData()) : ?>
@@ -142,7 +142,7 @@ class MigrationPage
 
 	/**
 	 * The result: a summary, notes, a table of the pages and posts (one
-	 * column each for title, description and image) and one of the settings
+	 * column each for title, description, image and noindex) and one of the settings
 	 *
 	 * @param array $report
 	 * @return void
@@ -189,7 +189,7 @@ class MigrationPage
 			}
 		}
 
-		echo '<style>.shp-seo-report .column-object{width:20%}.shp-seo-report .column-image{width:20%}.shp-seo-report__status{display:block;margin-top:.25em}.shp-seo-report__status--copied{color:#008a20}.shp-seo-report__status--skipped{color:#d63638}</style>';
+		echo '<style>.shp-seo-report .column-object{width:20%}.shp-seo-report .column-image{width:20%}.shp-seo-report .column-exclude{width:12%}.shp-seo-report__status{display:block;margin-top:.25em}.shp-seo-report__status--copied{color:#008a20}.shp-seo-report__status--skipped{color:#d63638}</style>';
 
 		if ($posts) {
 			$columns = [
@@ -197,6 +197,7 @@ class MigrationPage
 				'title' => $fields['title'],
 				'description' => $fields['description'],
 				'image' => $fields['image'],
+				'exclude' => $fields['exclude'],
 			];
 
 			$this->openTable($columns);
@@ -208,7 +209,7 @@ class MigrationPage
 					esc_html($post['object'])
 				);
 
-				foreach (['title', 'description', 'image'] as $field) {
+				foreach (['title', 'description', 'image', 'exclude'] as $field) {
 					printf('<td class="column-%s">', esc_attr($field));
 					$this->renderValue($post[$field] ?? null, $statuses);
 					echo '</td>';
