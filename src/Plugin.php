@@ -71,10 +71,12 @@ class Plugin
 	public function startPackages(): void
 	{
 		// The migration from Yoast SEO also runs while Yoast is still active,
-		// and the question whether to delete the data when deactivating
+		// the settings can be prepared before switching, and the question
+		// whether to delete the data when deactivating
 		(new MigrationPage($this->file))->run();
 		(new Cli())->run();
 		(new Deactivation($this->file))->run();
+		(new Settings($this->file))->run();
 
 		if (self::otherSeoPlugin()) {
 			add_action('admin_notices', [$this, 'showConflictNotice']);
@@ -84,7 +86,6 @@ class Plugin
 		(new Meta())->run();
 		(new ExcludeFromSearch())->run();
 		(new Editor($this->file))->run();
-		(new Settings($this->file))->run();
 		(new AdminColumns())->run();
 		(new Head())->run();
 	}

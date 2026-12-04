@@ -26,7 +26,7 @@ A lean SEO plugin for WordPress by Say Hello GmbH. It adds what WordPress core i
 
 These are left to WordPress core: the canonical URL, the robots meta tag (`wp_robots`) and the XML sitemaps (`wp-sitemap.xml`).
 
-If another well-known SEO plugin is active (Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework, Slim SEO, Squirrly SEO, SmartCrawl or WP Meta SEO), the features of this plugin are suppressed, and an error notice is shown on all admin screens to users who can manage plugins. If Yoast SEO is one of them, the notice links to the migration. The migration, the WP-CLI command and the deactivation dialog keep working. The list can be changed with the `shp_seo_other_seo_plugins` filter.
+If another well-known SEO plugin is active (Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework, Slim SEO, Squirrly SEO, SmartCrawl or WP Meta SEO), the features of this plugin are suppressed, and an error notice is shown on all admin screens to users who can manage plugins. If Yoast SEO is one of them, the notice links to the migration. The settings page, the migration, the WP-CLI command and the deactivation dialog keep working, so the settings can be prepared before switching. The list can be changed with the `shp_seo_other_seo_plugins` filter.
 
 ## Settings
 

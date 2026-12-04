@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T18:29:37+00:00\n"
+"POT-Creation-Date: 2026-12-04T18:29:39+00:00\n"
 "Project-Id-Version: Say Hello SEO 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shp-seo\n"
 "X-Domain: shp-seo\n"
@@ -401,18 +401,18 @@ msgid "Shown to search engines and social networks in the author and publisher t
 msgstr ""
 
 #. translators: %s: name(s) of the other SEO plugin(s)
-#: src/Plugin.php:165
+#: src/Plugin.php:166
 #, php-format
 msgid "Say Hello SEO and %s are both active. Only one SEO plugin should be active, so the features of Say Hello SEO are suppressed. Deactivate one of them."
 msgid_plural "Say Hello SEO, %s are all active. Only one SEO plugin should be active, so the features of Say Hello SEO are suppressed. Deactivate all but one of them."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Plugin.php:180
+#: src/Plugin.php:181
 msgid "Copy the SEO data from Yoast SEO first"
 msgstr ""
 
-#: src/Plugin.php:183
+#: src/Plugin.php:184
 msgid "Go to the plugins"
 msgstr ""
 
