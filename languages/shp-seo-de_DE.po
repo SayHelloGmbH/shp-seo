@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-04T18:13:55+00:00\n"
+"PO-Revision-Date: 2026-12-04T18:29:35+00:00\n"
 "POT-Creation-Date: 2026-12-04T17:06:22+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Say Hello SEO 1.1.0\n"
@@ -78,27 +78,27 @@ msgid "Social image"
 msgstr "Social-Media-Bild"
 
 #: src/Migration/Yoast.php:152
-#: src/Package/Settings.php:66
+#: src/Package/Settings.php:90
 msgid "Description of the website"
 msgstr "Beschreibung der Website"
 
 #: src/Migration/Yoast.php:153
-#: src/Package/Settings.php:67
+#: src/Package/Settings.php:91
 msgid "Default social image"
 msgstr "Standard-Social-Media-Bild"
 
 #: src/Migration/Yoast.php:154
-#: src/Package/Settings.php:71
+#: src/Package/Settings.php:95
 msgid "Logo"
 msgstr "Logo"
 
 #: src/Migration/Yoast.php:155
-#: src/Package/Settings.php:93
+#: src/Package/Settings.php:117
 msgid "Name of the publisher"
 msgstr "Name des Herausgebers"
 
 #: src/Migration/Yoast.php:156
-#: src/Package/Settings.php:106
+#: src/Package/Settings.php:130
 msgid "Facebook page"
 msgstr "Facebook-Seite"
 
@@ -135,8 +135,8 @@ msgid "Yoast has SEO data for categories or tags. This plugin uses the descripti
 msgstr "Yoast hat SEO-Daten für Kategorien oder Schlagwörter. Dieses Plugin verwendet die Beschreibung der Kategorie oder des Schlagworts, darum wurden diese Daten nicht übernommen."
 
 #: src/Package/AdminColumns.php:50
-#: src/Package/Settings.php:158
-#: src/Package/Settings.php:159
+#: src/Package/Settings.php:182
+#: src/Package/Settings.php:183
 #: assets/scripts/editor.js:87
 msgid "SEO"
 msgstr "SEO"
@@ -211,157 +211,167 @@ msgctxt "Admin notice after the row action"
 msgid "«%s» is now included in search again."
 msgstr "«%s» ist jetzt wieder in der Suche enthalten."
 
-#: src/Package/MigrationPage.php:34
-#: src/Package/MigrationPage.php:35
+#: src/Package/MigrationPage.php:54
+msgctxt "Link on the plugins screen"
+msgid "Tools"
+msgstr "Werkzeuge"
+
+#: src/Package/MigrationPage.php:69
+#: src/Package/MigrationPage.php:70
 msgid "SEO migration"
 msgstr "SEO-Migration"
 
-#: src/Package/MigrationPage.php:60
+#: src/Package/MigrationPage.php:95
 msgid "Sorry, you are not allowed to do this."
 msgstr "Du darfst dies leider nicht tun."
 
-#: src/Package/MigrationPage.php:78
+#: src/Package/MigrationPage.php:113
 msgid "Copies the SEO title, meta description and social image of each page and post from Yoast SEO, and the description of the website, the default social image and the logo from its settings. Yoast’s variables, such as %%title%% or %%sitename%%, are replaced with their values."
 msgstr "Übernimmt SEO-Titel, Meta-Beschreibung und Social-Media-Bild jeder Seite und jedes Beitrags aus Yoast SEO, sowie die Beschreibung der Website, das Standard-Social-Media-Bild und das Logo aus dessen Einstellungen. Variablen von Yoast wie %%title%% oder %%sitename%% werden durch ihre Werte ersetzt."
 
-#: src/Package/MigrationPage.php:79
+#: src/Package/MigrationPage.php:114
 msgid "Yoast’s data isn’t changed or deleted, so the migration can be repeated. Yoast SEO can still be active while it runs. Deactivate it afterwards."
 msgstr "Die Daten von Yoast werden weder geändert noch gelöscht, die Migration kann also wiederholt werden. Yoast SEO darf dabei noch aktiv sein. Deaktiviere es danach."
 
-#: src/Package/MigrationPage.php:82
+#: src/Package/MigrationPage.php:117
 msgid "There is no data from Yoast SEO in the database."
 msgstr "In der Datenbank gibt es keine Daten von Yoast SEO."
 
-#: src/Package/MigrationPage.php:89
+#: src/Package/MigrationPage.php:124
 msgid "Replace values which are already set in this plugin"
 msgstr "Werte ersetzen, die in diesem Plugin bereits gesetzt sind"
 
-#: src/Package/MigrationPage.php:93
-#: src/Package/MigrationPage.php:120
+#: src/Package/MigrationPage.php:128
+#: src/Package/MigrationPage.php:155
 msgid "Preview"
 msgstr "Vorschau"
 
-#: src/Package/MigrationPage.php:94
+#: src/Package/MigrationPage.php:129
 msgid "Migrate"
 msgstr "Migrieren"
 
-#: src/Package/MigrationPage.php:120
+#: src/Package/MigrationPage.php:155
 msgid "Result"
 msgstr "Ergebnis"
 
-#: src/Package/MigrationPage.php:123
+#: src/Package/MigrationPage.php:158
 msgid "Nothing found to copy."
 msgstr "Nichts zum Übernehmen gefunden."
 
-#: src/Package/MigrationPage.php:133
+#: src/Package/MigrationPage.php:168
 msgid "Not copied"
 msgstr "Nicht übernommen"
 
-#: src/Package/Settings.php:69
+#: src/Package/Settings.php:51
+msgctxt "Link on the plugins screen"
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: src/Package/Settings.php:93
 msgid "Shown when a link to the website is shared, if the page has no social image and no featured image. Best at least 1200 × 630 pixels."
 msgstr "Wird angezeigt, wenn ein Link auf die Website geteilt wird und die Seite weder ein Social-Media-Bild noch ein Beitragsbild hat. Am besten mindestens 1200 × 630 Pixel."
 
-#: src/Package/Settings.php:73
+#: src/Package/Settings.php:97
 msgid "The logo of the organisation in the structured data for search engines. A square image, at least 112 × 112 pixels. If empty, the site icon is used."
 msgstr "Das Logo der Organisation in den strukturierten Daten für Suchmaschinen. Ein quadratisches Bild, mindestens 112 × 112 Pixel. Wenn leer, wird das Website-Icon verwendet."
 
-#: src/Package/Settings.php:75
+#: src/Package/Settings.php:99
 msgid "Title of the front page"
 msgstr "Titel der Startseite"
 
-#: src/Package/Settings.php:76
+#: src/Package/Settings.php:100
 msgid "Admin lists"
 msgstr "Admin-Listen"
 
-#: src/Package/Settings.php:78
+#: src/Package/Settings.php:102
 msgid "Publisher and author"
 msgstr "Herausgeber und Autor"
 
-#: src/Package/Settings.php:80
+#: src/Package/Settings.php:104
 msgid "Publisher"
 msgstr "Herausgeber"
 
 #. translators: 1: name of the website, 2: its URL
-#: src/Package/Settings.php:85
+#: src/Package/Settings.php:109
 #, php-format
 msgid "This website (%1$s, %2$s)"
 msgstr "Diese Website (%1$s, %2$s)"
 
-#: src/Package/Settings.php:89
+#: src/Package/Settings.php:113
 msgid "Another organisation"
 msgstr "Eine andere Organisation"
 
-#: src/Package/Settings.php:90
+#: src/Package/Settings.php:114
 msgid "A person"
 msgstr "Eine Person"
 
-#: src/Package/Settings.php:99
+#: src/Package/Settings.php:123
 msgid "Website of the publisher"
 msgstr "Website des Herausgebers"
 
-#: src/Package/Settings.php:111
+#: src/Package/Settings.php:135
 msgid "Optional. Facebook shows the publisher of posts (article:publisher) with a link to this page. If empty, the website of the publisher is used."
 msgstr "Optional. Facebook zeigt den Herausgeber von Beiträgen (article:publisher) mit einem Link auf diese Seite. Wenn leer, wird die Website des Herausgebers verwendet."
 
-#: src/Package/Settings.php:113
+#: src/Package/Settings.php:137
 msgid "Author"
 msgstr "Autor"
 
-#: src/Package/Settings.php:116
+#: src/Package/Settings.php:140
 msgid "The publisher"
 msgstr "Der Herausgeber"
 
-#: src/Package/Settings.php:117
+#: src/Package/Settings.php:141
 msgid "The WordPress user who wrote the page or post"
 msgstr "Wer die Seite oder den Beitrag verfasst hat (WordPress-Benutzerkonto)"
 
-#: src/Package/Settings.php:118
+#: src/Package/Settings.php:142
 msgid "A fixed name"
 msgstr "Ein fester Name"
 
-#: src/Package/Settings.php:120
+#: src/Package/Settings.php:144
 msgid "For the WordPress user, the “Display name publicly as” of their profile is used, with their website or their author archive. Check that it isn’t their login name."
 msgstr "Bei WordPress-Benutzern wird der «Öffentliche Name» aus dem Profil verwendet, mit ihrer Website oder ihrem Autorenarchiv. Prüfe, dass es nicht ihr Benutzername ist."
 
-#: src/Package/Settings.php:122
+#: src/Package/Settings.php:146
 msgid "Name of the author"
 msgstr "Name des Autors"
 
-#: src/Package/Settings.php:199
+#: src/Package/Settings.php:223
 msgid "The SEO title, description and social image of each page are set in the “SEO” panel of the page’s settings in the editor."
 msgstr "SEO-Titel, Beschreibung und Social-Media-Bild jeder Seite werden im Editor im Bereich «SEO» der Seiteneinstellungen gesetzt."
 
-#: src/Package/Settings.php:220
+#: src/Package/Settings.php:244
 msgid "The meta description of the front page, unless the front page has its own. Best between 120 and 160 characters."
 msgstr "Die Meta-Beschreibung der Startseite, sofern die Startseite keine eigene hat. Am besten zwischen 120 und 160 Zeichen."
 
-#: src/Package/Settings.php:241
+#: src/Package/Settings.php:265
 #: assets/scripts/editor.js:57
 #: assets/scripts/settings.js:32
 msgid "Choose image"
 msgstr "Bild auswählen"
 
-#: src/Package/Settings.php:242
+#: src/Package/Settings.php:266
 msgid "Remove image"
 msgstr "Bild entfernen"
 
-#: src/Package/Settings.php:257
+#: src/Package/Settings.php:281
 msgid "Add the tagline to the title of the front page"
 msgstr "Untertitel im Titel der Startseite anzeigen"
 
-#: src/Package/Settings.php:258
+#: src/Package/Settings.php:282
 msgid "WordPress adds the tagline (Settings > General) to the title of the front page. This plugin leaves it out unless this is checked."
 msgstr "WordPress ergänzt den Titel der Startseite um den Untertitel (Einstellungen > Allgemein). Dieses Plugin lässt ihn weg, ausser diese Option ist aktiviert."
 
-#: src/Package/Settings.php:271
+#: src/Package/Settings.php:295
 msgid "Show SEO columns in WordPress Admin"
 msgstr "SEO-Spalten im WordPress-Admin anzeigen"
 
-#: src/Package/Settings.php:272
+#: src/Package/Settings.php:296
 msgid "Adds a column with the SEO title and description to the lists of pages, posts and other post types with SEO fields."
 msgstr "Ergänzt die Listen der Seiten, Beiträge und weiteren Inhaltstypen mit SEO-Feldern um eine Spalte mit SEO-Titel und Beschreibung."
 
-#: src/Package/Settings.php:283
+#: src/Package/Settings.php:307
 msgid "Shown to search engines and social networks in the author and publisher tags and in the structured data of each page. By default, the website itself is the publisher and the author."
 msgstr "Wird Suchmaschinen und sozialen Netzwerken in den Autor- und Herausgeber-Tags und in den strukturierten Daten jeder Seite angezeigt. Standardmässig ist die Website selbst Herausgeber und Autor."
 

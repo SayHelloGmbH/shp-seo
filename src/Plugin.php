@@ -72,7 +72,7 @@ class Plugin
 	{
 		// The migration from Yoast SEO also runs while Yoast is still active,
 		// and the question whether to delete the data when deactivating
-		(new MigrationPage())->run();
+		(new MigrationPage($this->file))->run();
 		(new Cli())->run();
 		(new Deactivation($this->file))->run();
 

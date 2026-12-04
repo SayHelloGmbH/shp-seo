@@ -16,11 +16,13 @@ class Settings
 
 	private string $url;
 	private string $path;
+	private string $basename;
 
 	public function __construct(string $file)
 	{
 		$this->url = plugin_dir_url($file);
 		$this->path = plugin_dir_path($file);
+		$this->basename = plugin_basename($file);
 	}
 
 	public function run(): void
@@ -28,6 +30,28 @@ class Settings
 		add_action('admin_init', [$this, 'registerSettings']);
 		add_action('admin_menu', [$this, 'addPage']);
 		add_action('admin_enqueue_scripts', [$this, 'enqueueAssets']);
+		add_filter("plugin_action_links_{$this->basename}", [$this, 'addActionLink']);
+	}
+
+	/**
+	 * A "Settings" link on the plugins screen, before the other links
+	 *
+	 * @param array $actions
+	 * @return array
+	 */
+	public function addActionLink($actions)
+	{
+		if (! current_user_can('manage_options')) {
+			return $actions;
+		}
+
+		$link = sprintf(
+			'<a href="%s">%s</a>',
+			esc_url(admin_url('options-general.php?page=' . self::PAGE)),
+			esc_html_x('Settings', 'Link on the plugins screen', 'shp-seo')
+		);
+
+		return ['shp_seo_settings' => $link] + (array) $actions;
 	}
 
 	/**

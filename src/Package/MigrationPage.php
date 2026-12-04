@@ -20,9 +20,44 @@ class MigrationPage
 	private ?array $report = null;
 	private bool $dry_run = true;
 
+	private string $basename;
+
+	public function __construct(string $file)
+	{
+		$this->basename = plugin_basename($file);
+	}
+
 	public function run(): void
 	{
 		add_action('admin_menu', [$this, 'addPage']);
+
+		// Priority 20: after the "Settings" link (Package\Settings)
+		add_filter("plugin_action_links_{$this->basename}", [$this, 'addActionLink'], 20);
+	}
+
+	/**
+	 * A "Tools" link to this page on the plugins screen, before the other
+	 * links (but after "Settings")
+	 *
+	 * @param array $actions
+	 * @return array
+	 */
+	public function addActionLink($actions)
+	{
+		if (! current_user_can('manage_options')) {
+			return $actions;
+		}
+
+		$link = sprintf(
+			'<a href="%s">%s</a>',
+			esc_url(admin_url('tools.php?page=' . self::PAGE)),
+			esc_html_x('Tools', 'Link on the plugins screen', 'shp-seo')
+		);
+
+		$actions = (array) $actions;
+		$settings = array_intersect_key($actions, ['shp_seo_settings' => true]);
+
+		return $settings + ['shp_seo_tools' => $link] + $actions;
 	}
 
 	/**
