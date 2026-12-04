@@ -105,4 +105,5 @@ These post meta fields are protected, so they don't show in the Custom Fields bo
 
 - **Deactivating on the plugins screen:** a dialog asks whether to keep or delete the SEO data (the settings and the SEO fields of all posts). Keeping it is the default. Kept data is used again when the plugin is activated again.
 - **Deleting:** only the dialog's "Delete" button deletes data on deactivation. The request carries a nonce, and the user needs the `activate_plugins` capability. Bulk deactivation, WP-CLI and deactivating without JavaScript keep the data.
-- **Uninstalling:** deleting the plugin always removes its option and the SEO fields of all posts.
+- **Uninstalling:** deleting the plugin in the admin removes its option and the SEO fields of all posts.
+- **WP-CLI keeps the data:** `wp plugin deactivate`, `wp plugin uninstall` and `wp plugin delete` never remove it.

@@ -12,7 +12,8 @@ use Shp\Seo\Data;
  *
  * The data is only deleted with that choice: the deactivation link then
  * carries a nonce, which deactivate() checks. Bulk deactivation, WP-CLI and
- * deactivating without JavaScript keep the data.
+ * deactivating without JavaScript keep the data. Uninstalling with WP-CLI
+ * keeps it too (see uninstall.php).
  */
 class Deactivation
 {
@@ -45,6 +46,10 @@ class Deactivation
 	 */
 	public static function deactivate(): void
 	{
+		if (defined('WP_CLI') && WP_CLI) {
+			return;
+		}
+
 		$nonce = isset($_GET[self::ARG]) ? sanitize_text_field(wp_unslash($_GET[self::ARG])) : '';
 
 		if ($nonce === '' || ! current_user_can('activate_plugins') || ! wp_verify_nonce($nonce, self::NONCE)) {
