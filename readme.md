@@ -11,8 +11,12 @@ A lean SEO plugin for WordPress by Say Hello GmbH. It adds what WordPress core i
 - **Meta description:** the page's own description. If it has none, the manual excerpt is used. The front page falls back to the description in the settings. Category and tag archives use the term description, and author archives use the biography.
 - **Open Graph and X (Twitter):** `og:title`, `og:description`, `og:url`, `og:type`, `og:site_name`, `og:locale` and `og:image` with its size and alt text. Posts also get `article:published_time` and `article:modified_time`. The X card is `summary_large_image` when there is an image.
 - **Social image:** the page's own image is used first. If it has none, the featured image is used, then the default image from the settings.
+- **Author and publisher:** `<meta name="author">` and `<meta name="publisher">` are on every page. Posts also get `article:author` and `article:publisher`. By default, the website itself is both publisher and author. Both can be changed in the settings.
 - **Title of the front page:** WordPress adds the tagline to the front page title. The plugin leaves the tagline out unless it is switched on in the settings.
-- **Structured data:** on the front page, a JSON-LD graph with `WebSite` and `Organization`. The organisation's logo comes from the settings, or from the site icon if none is set.
+- **Structured data:** a JSON-LD graph on the front page and on single pages and posts:
+	- `WebSite`
+	- the publisher, as `Organization` or `Person`, with the logo from the settings or the site icon
+	- on single pages and posts, the `WebPage` (or `Article` for posts) with its author, publisher, dates, description and image
 
 These are left to WordPress core: the canonical URL, the robots meta tag (`wp_robots`) and the XML sitemaps (`wp-sitemap.xml`).
 
@@ -26,6 +30,8 @@ The settings are under Settings > SEO, in the option `shp_seo`:
 - Default social image.
 - Logo, for the structured data.
 - Whether the tagline is added to the title of the front page.
+- Publisher: this website (the default), another organisation or a person, with its name and website. Optionally a Facebook page for `article:publisher`.
+- Author: the publisher (the default), the WordPress user who wrote the page or post, or a fixed name.
 
 ## Migrating from Yoast SEO
 
@@ -44,6 +50,8 @@ wp shp-seo migrate-yoast --overwrite # also replace values which are already set
 	- the description of the front page, which becomes the description of the website
 	- the default social image
 	- the logo, if the website is an organisation
+	- the name of the organisation, as publisher, if it differs from the name of the website
+	- the Facebook page
 - **Yoast variables:** values such as `%%title%%`, `%%sep%%`, `%%sitename%%`, `%%excerpt%%`, `%%primary_category%%` and `%%cf_…%%` are replaced with their values. Variables with no value outside Yoast, such as `%%page%%`, are removed, along with any separators left over.
 - **Skipped:**
 	- titles which are only the default, such as page title, separator and site name
@@ -68,7 +76,9 @@ These post meta fields are protected, so they don't show in the Custom Fields bo
 - `shp_seo_image_id` (`int $image_id, ?WP_Post $post`): the attachment ID of the social image.
 - `shp_seo_image_size` (`string`): the image size used for `og:image`. Default: `large`.
 - `shp_seo_open_graph` (`array $tags, array $data`): the Open Graph tags as `property => content`. A tag with empty content is left out.
-- `shp_seo_schema` (`array $schema`): the JSON-LD on the front page. Return an empty array to leave it out.
+- `shp_seo_publisher` (`array $publisher`): the publisher, with `type` (`Organization` or `Person`), `id`, `name` and `url`.
+- `shp_seo_author` (`?array $author, WP_Post $post`): the author of a page or post, with `id`, `name` and `url`. Return null for no author.
+- `shp_seo_schema` (`array $schema`): the JSON-LD. Return an empty array to leave it out.
 
 ## Updates and releases
 

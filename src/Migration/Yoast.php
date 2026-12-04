@@ -152,6 +152,8 @@ class Yoast
 			'setting_description' => __('Description of the website', 'shp-seo'),
 			'setting_image' => __('Default social image', 'shp-seo'),
 			'setting_logo' => __('Logo', 'shp-seo'),
+			'setting_publisher_name' => __('Name of the publisher', 'shp-seo'),
+			'setting_publisher_facebook' => __('Facebook page', 'shp-seo'),
 		];
 	}
 
@@ -334,6 +336,28 @@ class Yoast
 
 		if ($logo_id && wp_attachment_is_image($logo_id)) {
 			$new['logo'] = $this->setSetting($settings, 'logo', $logo_id);
+		}
+
+		// Publisher: an organisation with another name than the website
+		$company_name = trim((string) ($titles['company_name'] ?? ''));
+		$is_company = ($titles['company_or_person'] ?? 'company') === 'company';
+
+		if ($is_company && $company_name !== '' && $company_name !== html_entity_decode(get_bloginfo('name'), ENT_QUOTES)) {
+			$new['publisher_name'] = $this->setSetting($settings, 'publisher_name', $company_name);
+
+			if ($new['publisher_name'] === $company_name) {
+				$new['publisher'] = 'organization';
+			}
+		}
+
+		if (! $is_company) {
+			$this->notes[] = __('In Yoast, the website belongs to a person. The publisher was not copied: set it in the SEO settings.', 'shp-seo');
+		}
+
+		$facebook = esc_url_raw((string) ($social['facebook_site'] ?? ''));
+
+		if ($facebook !== '') {
+			$new['publisher_facebook'] = $this->setSetting($settings, 'publisher_facebook', $facebook);
 		}
 
 		if (! $this->dry_run && $new !== $settings) {

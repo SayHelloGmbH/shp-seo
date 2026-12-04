@@ -6,8 +6,9 @@ use Shp\Seo\Plugin;
 
 /**
  * The settings page (Settings > SEO): the description of the website, the
- * default social image, the logo for the structured data and whether the
- * tagline is added to the title of the front page.
+ * default social image, the logo for the structured data, whether the
+ * tagline is added to the title of the front page, and the publisher and
+ * author of the pages.
  */
 class Settings
 {
@@ -39,6 +40,12 @@ class Settings
 			'image' => 0,
 			'logo' => 0,
 			'tagline_in_title' => false,
+			'publisher' => 'website',
+			'publisher_name' => '',
+			'publisher_url' => '',
+			'publisher_facebook' => '',
+			'author' => 'publisher',
+			'author_name' => '',
 		];
 	}
 
@@ -65,6 +72,56 @@ class Settings
 			'help' => __('The logo of the organisation in the structured data for search engines. A square image, at least 112 × 112 pixels. If empty, the site icon is used.', 'shp-seo'),
 		]);
 		add_settings_field('tagline_in_title', __('Title of the front page', 'shp-seo'), [$this, 'renderTagline'], self::PAGE, 'general');
+
+		add_settings_section('publisher', __('Publisher and author', 'shp-seo'), [$this, 'renderPublisherIntro'], self::PAGE);
+
+		add_settings_field('publisher', __('Publisher', 'shp-seo'), [$this, 'renderChoice'], self::PAGE, 'publisher', [
+			'key' => 'publisher',
+			'choices' => [
+				'website' => sprintf(
+					/* translators: 1: name of the website, 2: its URL */
+					__('This website (%1$s, %2$s)', 'shp-seo'),
+					html_entity_decode(get_bloginfo('name'), ENT_QUOTES),
+					home_url('/')
+				),
+				'organization' => __('Another organisation', 'shp-seo'),
+				'person' => __('A person', 'shp-seo'),
+			],
+		]);
+		add_settings_field('publisher_name', __('Name of the publisher', 'shp-seo'), [$this, 'renderText'], self::PAGE, 'publisher', [
+			'key' => 'publisher_name',
+			'label_for' => 'shp-seo-publisher_name',
+			'class' => 'shp-seo-if-publisher',
+			'placeholder' => html_entity_decode(get_bloginfo('name'), ENT_QUOTES),
+		]);
+		add_settings_field('publisher_url', __('Website of the publisher', 'shp-seo'), [$this, 'renderText'], self::PAGE, 'publisher', [
+			'key' => 'publisher_url',
+			'type' => 'url',
+			'label_for' => 'shp-seo-publisher_url',
+			'class' => 'shp-seo-if-publisher',
+			'placeholder' => home_url('/'),
+		]);
+		add_settings_field('publisher_facebook', __('Facebook page', 'shp-seo'), [$this, 'renderText'], self::PAGE, 'publisher', [
+			'key' => 'publisher_facebook',
+			'type' => 'url',
+			'label_for' => 'shp-seo-publisher_facebook',
+			'placeholder' => 'https://www.facebook.com/…',
+			'help' => __('Optional. Facebook shows the publisher of posts (article:publisher) with a link to this page. If empty, the website of the publisher is used.', 'shp-seo'),
+		]);
+		add_settings_field('author', __('Author', 'shp-seo'), [$this, 'renderChoice'], self::PAGE, 'publisher', [
+			'key' => 'author',
+			'choices' => [
+				'publisher' => __('The publisher', 'shp-seo'),
+				'post_author' => __('The WordPress user who wrote the page or post', 'shp-seo'),
+				'custom' => __('A fixed name', 'shp-seo'),
+			],
+			'help' => __('For the WordPress user, the “Display name publicly as” of their profile is used, with their website or their author archive. Check that it isn’t their login name.', 'shp-seo'),
+		]);
+		add_settings_field('author_name', __('Name of the author', 'shp-seo'), [$this, 'renderText'], self::PAGE, 'publisher', [
+			'key' => 'author_name',
+			'label_for' => 'shp-seo-author_name',
+			'class' => 'shp-seo-if-author',
+		]);
 	}
 
 	/**
@@ -80,6 +137,12 @@ class Settings
 			'image' => absint($input['image'] ?? 0),
 			'logo' => absint($input['logo'] ?? 0),
 			'tagline_in_title' => ! empty($input['tagline_in_title']),
+			'publisher' => in_array($input['publisher'] ?? '', ['website', 'organization', 'person'], true) ? $input['publisher'] : 'website',
+			'publisher_name' => sanitize_text_field($input['publisher_name'] ?? ''),
+			'publisher_url' => esc_url_raw(trim($input['publisher_url'] ?? '')),
+			'publisher_facebook' => esc_url_raw(trim($input['publisher_facebook'] ?? '')),
+			'author' => in_array($input['author'] ?? '', ['publisher', 'post_author', 'custom'], true) ? $input['author'] : 'publisher',
+			'author_name' => sanitize_text_field($input['author_name'] ?? ''),
 		];
 	}
 
@@ -191,5 +254,71 @@ class Settings
 			esc_html__('Add the tagline to the title of the front page', 'shp-seo'),
 			esc_html__('WordPress adds the tagline (Settings > General) to the title of the front page. This plugin leaves it out unless this is checked.', 'shp-seo')
 		);
+	}
+
+	/**
+	 * @return void
+	 */
+	public function renderPublisherIntro(): void
+	{
+		printf(
+			'<p>%s</p>',
+			esc_html__('Shown to search engines and social networks in the author and publisher tags and in the structured data of each page. By default, the website itself is the publisher and the author.', 'shp-seo')
+		);
+	}
+
+	/**
+	 * Radio buttons
+	 *
+	 * @param array $args key: the setting, choices: value => label, help: the description
+	 * @return void
+	 */
+	public function renderChoice(array $args): void
+	{
+		$key = $args['key'];
+		$current = (string) Plugin::setting($key);
+
+		echo '<fieldset>';
+
+		foreach ($args['choices'] as $value => $label) {
+			printf(
+				'<label><input type="radio" name="%1$s[%2$s]" value="%3$s" %4$s> %5$s</label><br>',
+				esc_attr(Plugin::OPTION),
+				esc_attr($key),
+				esc_attr($value),
+				checked($current, $value, false),
+				esc_html($label)
+			);
+		}
+
+		echo '</fieldset>';
+
+		if (! empty($args['help'])) {
+			printf('<p class="description">%s</p>', esc_html($args['help']));
+		}
+	}
+
+	/**
+	 * A text or URL field
+	 *
+	 * @param array $args key, type, placeholder, help
+	 * @return void
+	 */
+	public function renderText(array $args): void
+	{
+		$key = $args['key'];
+
+		printf(
+			'<input type="%1$s" id="shp-seo-%2$s" name="%3$s[%2$s]" value="%4$s" placeholder="%5$s" class="regular-text">',
+			esc_attr($args['type'] ?? 'text'),
+			esc_attr($key),
+			esc_attr(Plugin::OPTION),
+			esc_attr((string) Plugin::setting($key)),
+			esc_attr($args['placeholder'] ?? '')
+		);
+
+		if (! empty($args['help'])) {
+			printf('<p class="description">%s</p>', esc_html($args['help']));
+		}
 	}
 }

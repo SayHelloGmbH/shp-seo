@@ -8,9 +8,9 @@ use WP_Term;
 use WP_User;
 
 /**
- * The output in the <head> of the front end: the meta description, Open
- * Graph and X (Twitter) tags, and the structured data (JSON-LD) of the
- * website and organisation on the front page.
+ * The output in the <head> of the front end: the meta description, author
+ * and publisher, Open Graph and X (Twitter) tags, and the structured data
+ * (JSON-LD) of the publisher, the website and the current page.
  *
  * The SEO title is only used in og:title. The <title> element, which the
  * browser shows in the tab, stays as WordPress makes it (without the tagline
@@ -64,6 +64,15 @@ class Head
 			$tags[] = ['name', 'description', $data['description']];
 		}
 
+		$publisher = $this->publisher();
+		$author = $data['post'] ? $this->author($data['post']) : null;
+
+		if ($author) {
+			$tags[] = ['name', 'author', $author['name']];
+		}
+
+		$tags[] = ['name', 'publisher', $publisher['name']];
+
 		$open_graph = [
 			'og:locale' => get_locale(),
 			'og:type' => $data['type'],
@@ -83,6 +92,8 @@ class Head
 		if ($data['type'] === 'article' && $data['post']) {
 			$open_graph['article:published_time'] = (string) get_post_time('c', true, $data['post']);
 			$open_graph['article:modified_time'] = (string) get_post_modified_time('c', true, $data['post']);
+			$open_graph['article:author'] = $author['url'] ?? '';
+			$open_graph['article:publisher'] = (string) Plugin::setting('publisher_facebook') ?: $publisher['url'];
 		}
 
 		$open_graph = (array) apply_filters('shp_seo_open_graph', $open_graph, $data);
@@ -107,30 +118,35 @@ class Head
 	}
 
 	/**
-	 * The structured data of the website and the organisation, on the front page
+	 * The structured data: the publisher and the website, and on single
+	 * pages and posts the page itself, with its author and publisher. Only on
+	 * the front page and on single pages and posts.
 	 *
 	 * @return void
 	 */
 	private function printSchema(): void
 	{
-		if (! is_front_page()) {
+		$data = $this->data();
+
+		if (! is_front_page() && ! $data['post']) {
 			return;
 		}
 
 		$home = home_url('/');
-		$name = $this->plainText(get_bloginfo('name'));
+		$language = str_replace('_', '-', get_locale());
+		$publisher = $this->publisher();
 
-		$organization = [
-			'@type' => 'Organization',
-			'@id' => "{$home}#organization",
-			'name' => $name,
-			'url' => $home,
+		$publisher_node = [
+			'@type' => $publisher['type'],
+			'@id' => $publisher['id'],
+			'name' => $publisher['name'],
+			'url' => $publisher['url'],
 		];
 
 		$logo = $this->logo();
 
 		if ($logo) {
-			$organization['logo'] = [
+			$publisher_node[$publisher['type'] === 'Person' ? 'image' : 'logo'] = [
 				'@type' => 'ImageObject',
 				'url' => $logo['url'],
 				'width' => $logo['width'],
@@ -142,18 +158,59 @@ class Head
 			'@type' => 'WebSite',
 			'@id' => "{$home}#website",
 			'url' => $home,
-			'name' => $name,
-			'inLanguage' => str_replace('_', '-', get_locale()),
-			'publisher' => ['@id' => "{$home}#organization"],
+			'name' => $this->plainText(get_bloginfo('name')),
+			'inLanguage' => $language,
+			'publisher' => ['@id' => $publisher['id']],
 		];
 
-		if ($this->data()['description'] !== '') {
-			$website['description'] = $this->data()['description'];
+		if (is_front_page() && $data['description'] !== '') {
+			$website['description'] = $data['description'];
+		}
+
+		$graph = [$website, $publisher_node];
+
+		if ($data['post']) {
+			$post = $data['post'];
+			$is_article = $data['type'] === 'article';
+
+			$page = [
+				'@type' => $is_article ? 'Article' : 'WebPage',
+				'@id' => $data['url'] . '#' . ($is_article ? 'article' : 'webpage'),
+				'url' => $data['url'],
+				($is_article ? 'headline' : 'name') => $data['title'],
+				'inLanguage' => $language,
+				'isPartOf' => ['@id' => "{$home}#website"],
+				'datePublished' => (string) get_post_time('c', true, $post),
+				'dateModified' => (string) get_post_modified_time('c', true, $post),
+				'publisher' => ['@id' => $publisher['id']],
+			];
+
+			if ($data['description'] !== '') {
+				$page['description'] = $data['description'];
+			}
+
+			if ($data['image']) {
+				$page['image'] = $data['image']['url'];
+			}
+
+			$author = $this->author($post);
+
+			if ($author && $author['id'] === $publisher['id']) {
+				$page['author'] = ['@id' => $publisher['id']];
+			} elseif ($author) {
+				$page['author'] = array_filter([
+					'@type' => 'Person',
+					'name' => $author['name'],
+					'url' => $author['url'],
+				]);
+			}
+
+			$graph[] = $page;
 		}
 
 		$schema = (array) apply_filters('shp_seo_schema', [
 			'@context' => 'https://schema.org',
-			'@graph' => [$website, $organization],
+			'@graph' => $graph,
 		]);
 
 		if (empty($schema)) {
@@ -164,6 +221,67 @@ class Head
 			"<script type=\"application/ld+json\">%s</script>\n",
 			wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP)
 		);
+	}
+
+	/**
+	 * The publisher of the website, from the settings. By default the
+	 * website itself: its name and URL.
+	 *
+	 * @return array{type: string, id: string, name: string, url: string}
+	 */
+	private function publisher(): array
+	{
+		$home = home_url('/');
+		$type = (string) Plugin::setting('publisher');
+		$publisher = [
+			'type' => 'Organization',
+			'id' => "{$home}#publisher",
+			'name' => $this->plainText(get_bloginfo('name')),
+			'url' => $home,
+		];
+
+		if ($type !== 'website') {
+			$publisher['type'] = $type === 'person' ? 'Person' : 'Organization';
+			$publisher['name'] = $this->plainText((string) Plugin::setting('publisher_name')) ?: $publisher['name'];
+			$publisher['url'] = (string) Plugin::setting('publisher_url') ?: $publisher['url'];
+		}
+
+		return (array) apply_filters('shp_seo_publisher', $publisher);
+	}
+
+	/**
+	 * The author of a page or post, from the settings: the publisher (the
+	 * default), the WordPress user who wrote it, or a fixed name
+	 *
+	 * @param WP_Post $post
+	 * @return array{id: string, name: string, url: string}|null
+	 */
+	private function author(WP_Post $post): ?array
+	{
+		$setting = (string) Plugin::setting('author');
+		$author = null;
+
+		if ($setting === 'post_author') {
+			$user = get_userdata((int) $post->post_author);
+
+			if ($user) {
+				$author = [
+					'id' => '',
+					'name' => $this->plainText($user->display_name),
+					'url' => $user->user_url ?: get_author_posts_url($user->ID),
+				];
+			}
+		} elseif ($setting === 'custom') {
+			$name = $this->plainText((string) Plugin::setting('author_name'));
+			$author = $name !== '' ? ['id' => '', 'name' => $name, 'url' => ''] : null;
+		} else {
+			$publisher = $this->publisher();
+			$author = ['id' => $publisher['id'], 'name' => $publisher['name'], 'url' => $publisher['url']];
+		}
+
+		$author = apply_filters('shp_seo_author', $author, $post);
+
+		return is_array($author) && ($author['name'] ?? '') !== '' ? $author : null;
 	}
 
 	/**
