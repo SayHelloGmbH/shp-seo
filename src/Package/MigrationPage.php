@@ -141,7 +141,8 @@ class MigrationPage
 	}
 
 	/**
-	 * The result: a summary, notes and a list of the fields, grouped by post
+	 * The result: a summary, notes, a table of the pages and posts (one
+	 * column each for title, description and image) and one of the settings
 	 *
 	 * @param array $report
 	 * @return void
@@ -172,31 +173,137 @@ class MigrationPage
 			echo '</ul>';
 		}
 
-		$groups = [];
+		if (empty($report['rows'])) {
+			return;
+		}
+
+		$posts = [];
+		$settings = [];
 
 		foreach ($report['rows'] as $row) {
-			$groups[$row['id']][] = $row;
+			if ($row['id']) {
+				$posts[$row['id']]['object'] = $row['object'];
+				$posts[$row['id']][$row['field']] = $row;
+			} else {
+				$settings[] = $row;
+			}
 		}
 
-		foreach ($groups as $id => $rows) {
-			$name = esc_html($rows[0]['object']);
-			$link = $id ? get_edit_post_link($id) : admin_url('options-general.php?page=shp-seo');
+		echo '<style>.shp-seo-report .column-object{width:20%}.shp-seo-report .column-image{width:20%}.shp-seo-report__status{display:block;margin-top:.25em}.shp-seo-report__status--copied{color:#008a20}.shp-seo-report__status--skipped{color:#d63638}</style>';
 
-			printf('<h3><a href="%s">%s</a></h3><ul class="ul-disc">', esc_url((string) $link), $name);
+		if ($posts) {
+			$columns = [
+				'object' => _x('Page or post', 'Column of the migration report', 'shp-seo'),
+				'title' => $fields['title'],
+				'description' => $fields['description'],
+				'image' => $fields['image'],
+			];
 
-			foreach ($rows as $row) {
-				$is_copied = $row['status'] === Yoast::STATUS_MIGRATED;
+			$this->openTable($columns);
 
+			foreach ($posts as $id => $post) {
 				printf(
-					'<li><strong>%1$s</strong>: %2$s <span class="%3$s">(%4$s)</span></li>',
-					esc_html($fields[$row['field']] ?? $row['field']),
-					esc_html($row['value']),
-					$is_copied ? '' : 'description',
-					esc_html($statuses[$row['status']] ?? $row['status'])
+					'<tr><td class="column-object"><strong><a href="%s">%s</a></strong></td>',
+					esc_url((string) get_edit_post_link($id)),
+					esc_html($post['object'])
 				);
+
+				foreach (['title', 'description', 'image'] as $field) {
+					printf('<td class="column-%s">', esc_attr($field));
+					$this->renderValue($post[$field] ?? null, $statuses);
+					echo '</td>';
+				}
+
+				echo '</tr>';
 			}
 
-			echo '</ul>';
+			$this->closeTable($columns);
 		}
+
+		if ($settings) {
+			printf('<h3>%s</h3>', esc_html__('Settings', 'shp-seo'));
+
+			$columns = [
+				'object' => _x('Setting', 'Column of the migration report', 'shp-seo'),
+				'value' => _x('Value', 'Column of the migration report', 'shp-seo'),
+			];
+
+			$this->openTable($columns);
+
+			foreach ($settings as $row) {
+				printf(
+					'<tr><td class="column-object"><strong><a href="%s">%s</a></strong></td><td class="column-value">',
+					esc_url(admin_url('options-general.php?page=shp-seo')),
+					esc_html($fields[$row['field']] ?? $row['field'])
+				);
+				$this->renderValue($row, $statuses);
+				echo '</td></tr>';
+			}
+
+			$this->closeTable($columns);
+		}
+	}
+
+	/**
+	 * The start of a report table, with its column headings
+	 *
+	 * @param array $columns
+	 * @return void
+	 */
+	private function openTable(array $columns): void
+	{
+		printf(
+			'<table class="widefat fixed striped shp-seo-report"><thead>%s</thead><tbody>',
+			$this->headerRow($columns) // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in headerRow()
+		);
+	}
+
+	/**
+	 * @param array $columns
+	 * @return void
+	 */
+	private function closeTable(array $columns): void
+	{
+		printf(
+			'</tbody><tfoot>%s</tfoot></table>',
+			$this->headerRow($columns) // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in headerRow()
+		);
+	}
+
+	/**
+	 * @param array $columns
+	 * @return string
+	 */
+	private function headerRow(array $columns): string
+	{
+		$cells = '';
+
+		foreach ($columns as $key => $label) {
+			$cells .= sprintf('<th scope="col" class="manage-column column-%s">%s</th>', esc_attr($key), esc_html($label));
+		}
+
+		return "<tr>{$cells}</tr>";
+	}
+
+	/**
+	 * A value and what happens to it, or a dash if Yoast has none
+	 *
+	 * @param array|null $row
+	 * @param array $statuses
+	 * @return void
+	 */
+	private function renderValue(?array $row, array $statuses): void
+	{
+		if ($row === null) {
+			echo '<span aria-hidden="true">—</span>';
+			return;
+		}
+
+		printf(
+			'%s<span class="shp-seo-report__status shp-seo-report__status--%s">%s</span>',
+			esc_html($row['value']),
+			$row['status'] === Yoast::STATUS_MIGRATED ? 'copied' : 'skipped',
+			esc_html($statuses[$row['status']] ?? $row['status'])
+		);
 	}
 }

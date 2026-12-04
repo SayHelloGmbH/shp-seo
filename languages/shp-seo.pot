@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T18:29:35+00:00\n"
+"POT-Creation-Date: 2026-12-04T18:29:36+00:00\n"
 "Project-Id-Version: Say Hello SEO 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shp-seo\n"
 "X-Domain: shp-seo\n"
@@ -112,6 +112,7 @@ msgid "The SEO title of the front page (a list of posts) was not copied: this pl
 msgstr ""
 
 #: src/Migration/Yoast.php:392
+#: src/Package/MigrationPage.php:224
 msgid "Settings"
 msgstr ""
 
@@ -243,7 +244,7 @@ msgid "Replace values which are already set in this plugin"
 msgstr ""
 
 #: src/Package/MigrationPage.php:128
-#: src/Package/MigrationPage.php:155
+#: src/Package/MigrationPage.php:156
 msgid "Preview"
 msgstr ""
 
@@ -251,16 +252,31 @@ msgstr ""
 msgid "Migrate"
 msgstr ""
 
-#: src/Package/MigrationPage.php:155
+#: src/Package/MigrationPage.php:156
 msgid "Result"
 msgstr ""
 
-#: src/Package/MigrationPage.php:158
+#: src/Package/MigrationPage.php:159
 msgid "Nothing found to copy."
 msgstr ""
 
-#: src/Package/MigrationPage.php:168
+#: src/Package/MigrationPage.php:169
 msgid "Not copied"
+msgstr ""
+
+#: src/Package/MigrationPage.php:196
+msgctxt "Column of the migration report"
+msgid "Page or post"
+msgstr ""
+
+#: src/Package/MigrationPage.php:227
+msgctxt "Column of the migration report"
+msgid "Setting"
+msgstr ""
+
+#: src/Package/MigrationPage.php:228
+msgctxt "Column of the migration report"
+msgid "Value"
 msgstr ""
 
 #: src/Package/Settings.php:51

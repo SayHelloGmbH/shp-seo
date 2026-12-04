@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-04T18:29:35+00:00\n"
+"PO-Revision-Date: 2026-12-04T18:29:36+00:00\n"
 "POT-Creation-Date: 2026-12-04T17:06:22+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Say Hello SEO 1.1.0\n"
@@ -111,6 +111,7 @@ msgid "The SEO title of the front page (a list of posts) was not copied: this pl
 msgstr "Der SEO-Titel der Startseite (eine Liste von Beiträgen) wurde nicht übernommen: Dieses Plugin verwendet dort den Namen der Website."
 
 #: src/Migration/Yoast.php:392
+#: src/Package/MigrationPage.php:224
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -242,7 +243,7 @@ msgid "Replace values which are already set in this plugin"
 msgstr "Werte ersetzen, die in diesem Plugin bereits gesetzt sind"
 
 #: src/Package/MigrationPage.php:128
-#: src/Package/MigrationPage.php:155
+#: src/Package/MigrationPage.php:156
 msgid "Preview"
 msgstr "Vorschau"
 
@@ -250,17 +251,32 @@ msgstr "Vorschau"
 msgid "Migrate"
 msgstr "Migrieren"
 
-#: src/Package/MigrationPage.php:155
+#: src/Package/MigrationPage.php:156
 msgid "Result"
 msgstr "Ergebnis"
 
-#: src/Package/MigrationPage.php:158
+#: src/Package/MigrationPage.php:159
 msgid "Nothing found to copy."
 msgstr "Nichts zum Übernehmen gefunden."
 
-#: src/Package/MigrationPage.php:168
+#: src/Package/MigrationPage.php:169
 msgid "Not copied"
 msgstr "Nicht übernommen"
+
+#: src/Package/MigrationPage.php:196
+msgctxt "Column of the migration report"
+msgid "Page or post"
+msgstr "Seite oder Beitrag"
+
+#: src/Package/MigrationPage.php:227
+msgctxt "Column of the migration report"
+msgid "Setting"
+msgstr "Einstellung"
+
+#: src/Package/MigrationPage.php:228
+msgctxt "Column of the migration report"
+msgid "Value"
+msgstr "Wert"
 
 #: src/Package/Settings.php:51
 msgctxt "Link on the plugins screen"
