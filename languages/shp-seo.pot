@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T17:59:55+00:00\n"
-"Project-Id-Version: Say Hello SEO 1.0.0\n"
+"POT-Creation-Date: 2026-12-04T18:16:39+00:00\n"
+"Project-Id-Version: Say Hello SEO 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shp-seo\n"
 "X-Domain: shp-seo\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -64,17 +64,17 @@ msgid "Skipped: already copied"
 msgstr ""
 
 #: src/Migration/Yoast.php:149
-#: assets/scripts/editor.js:93
+#: assets/scripts/editor.js:103
 msgid "SEO title"
 msgstr ""
 
 #: src/Migration/Yoast.php:150
-#: assets/scripts/editor.js:102
+#: assets/scripts/editor.js:112
 msgid "Meta description"
 msgstr ""
 
 #: src/Migration/Yoast.php:151
-#: assets/scripts/editor.js:39
+#: assets/scripts/editor.js:40
 msgid "Social image"
 msgstr ""
 
@@ -118,8 +118,8 @@ msgstr ""
 #. translators: %d: number of posts
 #: src/Migration/Yoast.php:417
 #, php-format
-msgid "%d post is set to noindex in Yoast. This plugin leaves that to WordPress and the theme: set it there again."
-msgid_plural "%d posts are set to noindex in Yoast. This plugin leaves that to WordPress and the theme: set them there again."
+msgid "%d post is set to noindex in Yoast. This was not copied, because “Exclude from search” also hides a post from the site search: set it there if needed."
+msgid_plural "%d posts are set to noindex in Yoast. This was not copied, because “Exclude from search” also hides a post from the site search: set it there if needed."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -138,7 +138,7 @@ msgstr ""
 #: src/Package/AdminColumns.php:50
 #: src/Package/Settings.php:158
 #: src/Package/Settings.php:159
-#: assets/scripts/editor.js:86
+#: assets/scripts/editor.js:87
 msgid "SEO"
 msgstr ""
 
@@ -176,6 +176,40 @@ msgstr ""
 
 #: src/Package/Deactivation.php:138
 msgid "Cancel"
+msgstr ""
+
+#: src/Package/ExcludeFromSearch.php:239
+msgctxt "Row action in the admin list"
+msgid "Include in search"
+msgstr ""
+
+#: src/Package/ExcludeFromSearch.php:240
+msgctxt "Row action in the admin list"
+msgid "Exclude from search"
+msgstr ""
+
+#: src/Package/ExcludeFromSearch.php:257
+msgctxt "Post state in the admin list"
+msgid "Excluded from search"
+msgstr ""
+
+#: src/Package/ExcludeFromSearch.php:277
+msgctxt "Error message of the row action"
+msgid "You are not allowed to change this."
+msgstr ""
+
+#. translators: %s: title of the page
+#: src/Package/ExcludeFromSearch.php:313
+#, php-format
+msgctxt "Admin notice after the row action"
+msgid "«%s» is now excluded from search, set to noindex for search engines and left out of the sitemap."
+msgstr ""
+
+#. translators: %s: title of the page
+#: src/Package/ExcludeFromSearch.php:316
+#, php-format
+msgctxt "Admin notice after the row action"
+msgid "«%s» is now included in search again."
 msgstr ""
 
 #: src/Package/MigrationPage.php:34
@@ -303,7 +337,7 @@ msgid "The meta description of the front page, unless the front page has its own
 msgstr ""
 
 #: src/Package/Settings.php:241
-#: assets/scripts/editor.js:56
+#: assets/scripts/editor.js:57
 #: assets/scripts/settings.js:32
 msgid "Choose image"
 msgstr ""
@@ -333,7 +367,7 @@ msgid "Shown to search engines and social networks in the author and publisher t
 msgstr ""
 
 #. translators: %s: name of the other SEO plugin
-#: src/Plugin.php:130
+#: src/Plugin.php:133
 #, php-format
 msgid "Say Hello SEO does nothing while %s is active."
 msgstr ""
@@ -343,34 +377,42 @@ msgid "The update could not be moved into the plugin folder."
 msgstr ""
 
 #. translators: 1: number of characters, 2: recommended maximum
-#: assets/scripts/editor.js:25
+#: assets/scripts/editor.js:26
 #, js-format
 msgid "%1$d of %2$d character"
 msgid_plural "%1$d of %2$d characters"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/scripts/editor.js:41
+#: assets/scripts/editor.js:42
 msgid "Shown when the page is shared. If empty, the featured image is used."
 msgstr ""
 
-#: assets/scripts/editor.js:42
+#: assets/scripts/editor.js:43
 msgid "Shown when the page is shared. If empty, the default image from the SEO settings is used."
 msgstr ""
 
-#: assets/scripts/editor.js:56
+#: assets/scripts/editor.js:57
 msgid "Replace image"
 msgstr ""
 
-#: assets/scripts/editor.js:57
+#: assets/scripts/editor.js:58
 msgid "Remove"
 msgstr ""
 
-#: assets/scripts/editor.js:97
+#: assets/scripts/editor.js:94
+msgid "Exclude from search"
+msgstr ""
+
+#: assets/scripts/editor.js:95
+msgid "Not shown in the search of this website, set to noindex for search engines and left out of the sitemap."
+msgstr ""
+
+#: assets/scripts/editor.js:107
 msgid "Used by search engines and social networks (Open Graph). Not shown to visitors: the browser tab keeps the title of the page. If empty, the title of the page is used."
 msgstr ""
 
-#: assets/scripts/editor.js:109
+#: assets/scripts/editor.js:119
 msgid "Shown in search results and when the page is shared. Best between 120 and 160 characters."
 msgstr ""
 

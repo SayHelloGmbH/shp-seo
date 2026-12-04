@@ -6,6 +6,7 @@ use Shp\Seo\Package\AdminColumns;
 use Shp\Seo\Package\Cli;
 use Shp\Seo\Package\Deactivation;
 use Shp\Seo\Package\Editor;
+use Shp\Seo\Package\ExcludeFromSearch;
 use Shp\Seo\Package\Head;
 use Shp\Seo\Package\Meta;
 use Shp\Seo\Package\MigrationPage;
@@ -25,6 +26,7 @@ class Plugin
 	public const META_TITLE = '_shp_seo_title';
 	public const META_DESCRIPTION = '_shp_seo_description';
 	public const META_IMAGE = '_shp_seo_image';
+	public const META_EXCLUDE = '_shp_seo_exclude_from_search';
 
 	/**
 	 * Option holding the settings (an array, see Settings::defaults())
@@ -80,6 +82,7 @@ class Plugin
 		}
 
 		(new Meta())->run();
+		(new ExcludeFromSearch())->run();
 		(new Editor($this->file))->run();
 		(new Settings($this->file))->run();
 		(new AdminColumns())->run();

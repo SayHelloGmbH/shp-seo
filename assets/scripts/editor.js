@@ -1,13 +1,14 @@
 /**
- * The "SEO" panel in the document sidebar of the Block Editor: SEO title,
- * meta description and social image of the page. Saved as post meta with
- * the post (see Package\Meta). No build step: uses the wp.* globals.
+ * The "SEO" panel in the document sidebar of the Block Editor: "Exclude from
+ * search", SEO title, meta description and social image of the page. Saved
+ * as post meta with the post (see Package\Meta and Package\ExcludeFromSearch).
+ * No build step: uses the wp.* globals.
  */
 (function (wp, settings) {
 	const { createElement: el, Fragment } = wp.element;
 	const { registerPlugin } = wp.plugins;
 	const { PluginDocumentSettingPanel, store: editorStore } = wp.editor;
-	const { TextControl, TextareaControl, Button, BaseControl } = wp.components;
+	const { CheckboxControl, TextControl, TextareaControl, Button, BaseControl } = wp.components;
 	const { MediaUpload, MediaUploadCheck } = wp.blockEditor;
 	const { useSelect } = wp.data;
 	const { useEntityProp, store: coreStore } = wp.coreData;
@@ -87,6 +88,15 @@
 			el(
 				Fragment,
 				null,
+				META.exclude in meta &&
+					el(CheckboxControl, {
+						__nextHasNoMarginBottom: true,
+						label: __('Exclude from search', 'shp-seo'),
+						help: __('Not shown in the search of this website, set to noindex for search engines and left out of the sitemap.', 'shp-seo'),
+						checked: !!meta[META.exclude],
+						onChange: (checked) => set(META.exclude, checked),
+					}),
+				META.exclude in meta && el('div', { style: { height: '16px' } }),
 				el(TextControl, {
 					__nextHasNoMarginBottom: true,
 					__next40pxDefaultSize: true,

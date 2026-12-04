@@ -414,7 +414,7 @@ class Yoast
 		if ($noindex) {
 			$this->notes[] = sprintf(
 				/* translators: %d: number of posts */
-				_n('%d post is set to noindex in Yoast. This plugin leaves that to WordPress and the theme: set it there again.', '%d posts are set to noindex in Yoast. This plugin leaves that to WordPress and the theme: set them there again.', $noindex, 'shp-seo'),
+				_n('%d post is set to noindex in Yoast. This was not copied, because “Exclude from search” also hides a post from the site search: set it there if needed.', '%d posts are set to noindex in Yoast. This was not copied, because “Exclude from search” also hides a post from the site search: set it there if needed.', $noindex, 'shp-seo'),
 				$noindex
 			);
 		}

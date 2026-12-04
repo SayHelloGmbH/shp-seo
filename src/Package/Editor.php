@@ -50,6 +50,7 @@ class Editor
 				'title' => Plugin::META_TITLE,
 				'description' => Plugin::META_DESCRIPTION,
 				'image' => Plugin::META_IMAGE,
+				'exclude' => Plugin::META_EXCLUDE,
 			],
 		]);
 

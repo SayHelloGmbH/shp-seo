@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-04T17:59:55+00:00\n"
+"PO-Revision-Date: 2026-12-04T18:16:39+00:00\n"
 "POT-Creation-Date: 2026-12-04T17:06:22+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Say Hello SEO 1.1.0\n"
@@ -63,17 +63,17 @@ msgid "Skipped: already copied"
 msgstr "Übersprungen: bereits übernommen"
 
 #: src/Migration/Yoast.php:149
-#: assets/scripts/editor.js:93
+#: assets/scripts/editor.js:103
 msgid "SEO title"
 msgstr "SEO-Titel"
 
 #: src/Migration/Yoast.php:150
-#: assets/scripts/editor.js:102
+#: assets/scripts/editor.js:112
 msgid "Meta description"
 msgstr "Meta-Beschreibung"
 
 #: src/Migration/Yoast.php:151
-#: assets/scripts/editor.js:39
+#: assets/scripts/editor.js:40
 msgid "Social image"
 msgstr "Social-Media-Bild"
 
@@ -117,10 +117,10 @@ msgstr "Einstellungen"
 #. translators: %d: number of posts
 #: src/Migration/Yoast.php:417
 #, php-format
-msgid "%d post is set to noindex in Yoast. This plugin leaves that to WordPress and the theme: set it there again."
-msgid_plural "%d posts are set to noindex in Yoast. This plugin leaves that to WordPress and the theme: set them there again."
-msgstr[0] "%d Beitrag ist in Yoast auf noindex gesetzt. Dieses Plugin überlässt das WordPress und dem Theme: Setze es dort neu."
-msgstr[1] "%d Beiträge sind in Yoast auf noindex gesetzt. Dieses Plugin überlässt das WordPress und dem Theme: Setze sie dort neu."
+msgid "%d post is set to noindex in Yoast. This was not copied, because “Exclude from search” also hides a post from the site search: set it there if needed."
+msgid_plural "%d posts are set to noindex in Yoast. This was not copied, because “Exclude from search” also hides a post from the site search: set it there if needed."
+msgstr[0] "%d Beitrag ist in Yoast auf noindex gesetzt. Das wurde nicht übernommen, weil «Von Suche ausschliessen» einen Beitrag auch aus der Suche der Website entfernt: Setze es dort, falls nötig."
+msgstr[1] "%d Beiträge sind in Yoast auf noindex gesetzt. Das wurde nicht übernommen, weil «Von Suche ausschliessen» einen Beitrag auch aus der Suche der Website entfernt: Setze es dort, falls nötig."
 
 #. translators: %d: number of posts
 #: src/Migration/Yoast.php:425
@@ -137,7 +137,7 @@ msgstr "Yoast hat SEO-Daten für Kategorien oder Schlagwörter. Dieses Plugin ve
 #: src/Package/AdminColumns.php:50
 #: src/Package/Settings.php:158
 #: src/Package/Settings.php:159
-#: assets/scripts/editor.js:86
+#: assets/scripts/editor.js:87
 msgid "SEO"
 msgstr "SEO"
 
@@ -176,6 +176,40 @@ msgstr "SEO-Daten löschen und deaktivieren"
 #: src/Package/Deactivation.php:138
 msgid "Cancel"
 msgstr "Abbrechen"
+
+#: src/Package/ExcludeFromSearch.php:239
+msgctxt "Row action in the admin list"
+msgid "Include in search"
+msgstr "In Suche aufnehmen"
+
+#: src/Package/ExcludeFromSearch.php:240
+msgctxt "Row action in the admin list"
+msgid "Exclude from search"
+msgstr "Von Suche ausschliessen"
+
+#: src/Package/ExcludeFromSearch.php:257
+msgctxt "Post state in the admin list"
+msgid "Excluded from search"
+msgstr "Von Suche ausgeschlossen"
+
+#: src/Package/ExcludeFromSearch.php:277
+msgctxt "Error message of the row action"
+msgid "You are not allowed to change this."
+msgstr "Sie dürfen dies nicht ändern."
+
+#. translators: %s: title of the page
+#: src/Package/ExcludeFromSearch.php:313
+#, php-format
+msgctxt "Admin notice after the row action"
+msgid "«%s» is now excluded from search, set to noindex for search engines and left out of the sitemap."
+msgstr "«%s» ist jetzt von der Suche ausgeschlossen, für Suchmaschinen auf «noindex» gesetzt und nicht in der Sitemap enthalten."
+
+#. translators: %s: title of the page
+#: src/Package/ExcludeFromSearch.php:316
+#, php-format
+msgctxt "Admin notice after the row action"
+msgid "«%s» is now included in search again."
+msgstr "«%s» ist jetzt wieder in der Suche enthalten."
 
 #: src/Package/MigrationPage.php:34
 #: src/Package/MigrationPage.php:35
@@ -302,7 +336,7 @@ msgid "The meta description of the front page, unless the front page has its own
 msgstr "Die Meta-Beschreibung der Startseite, sofern die Startseite keine eigene hat. Am besten zwischen 120 und 160 Zeichen."
 
 #: src/Package/Settings.php:241
-#: assets/scripts/editor.js:56
+#: assets/scripts/editor.js:57
 #: assets/scripts/settings.js:32
 msgid "Choose image"
 msgstr "Bild auswählen"
@@ -332,7 +366,7 @@ msgid "Shown to search engines and social networks in the author and publisher t
 msgstr "Wird Suchmaschinen und sozialen Netzwerken in den Autor- und Herausgeber-Tags und in den strukturierten Daten jeder Seite angezeigt. Standardmässig ist die Website selbst Herausgeber und Autor."
 
 #. translators: %s: name of the other SEO plugin
-#: src/Plugin.php:130
+#: src/Plugin.php:133
 #, php-format
 msgid "Say Hello SEO does nothing while %s is active."
 msgstr "Say Hello SEO ist ausgeschaltet, solange %s aktiv ist."
@@ -342,34 +376,42 @@ msgid "The update could not be moved into the plugin folder."
 msgstr "Das Update konnte nicht in den Plugin-Ordner verschoben werden."
 
 #. translators: 1: number of characters, 2: recommended maximum
-#: assets/scripts/editor.js:25
+#: assets/scripts/editor.js:26
 #, js-format
 msgid "%1$d of %2$d character"
 msgid_plural "%1$d of %2$d characters"
 msgstr[0] "%1$d von %2$d Zeichen"
 msgstr[1] "%1$d von %2$d Zeichen"
 
-#: assets/scripts/editor.js:41
+#: assets/scripts/editor.js:42
 msgid "Shown when the page is shared. If empty, the featured image is used."
 msgstr "Wird angezeigt, wenn die Seite geteilt wird. Wenn leer, wird das Beitragsbild verwendet."
 
-#: assets/scripts/editor.js:42
+#: assets/scripts/editor.js:43
 msgid "Shown when the page is shared. If empty, the default image from the SEO settings is used."
 msgstr "Wird angezeigt, wenn die Seite geteilt wird. Wenn leer, wird das Standardbild aus den SEO-Einstellungen verwendet."
 
-#: assets/scripts/editor.js:56
+#: assets/scripts/editor.js:57
 msgid "Replace image"
 msgstr "Bild ersetzen"
 
-#: assets/scripts/editor.js:57
+#: assets/scripts/editor.js:58
 msgid "Remove"
 msgstr "Entfernen"
 
-#: assets/scripts/editor.js:97
+#: assets/scripts/editor.js:94
+msgid "Exclude from search"
+msgstr "Von Suche ausschliessen"
+
+#: assets/scripts/editor.js:95
+msgid "Not shown in the search of this website, set to noindex for search engines and left out of the sitemap."
+msgstr "Wird in der Suche dieser Website nicht angezeigt, ist für Suchmaschinen auf «noindex» gesetzt und nicht in der Sitemap enthalten."
+
+#: assets/scripts/editor.js:107
 msgid "Used by search engines and social networks (Open Graph). Not shown to visitors: the browser tab keeps the title of the page. If empty, the title of the page is used."
 msgstr "Wird von Suchmaschinen und sozialen Netzwerken verwendet (Open Graph). Für Besucher nicht sichtbar: Der Browser-Tab zeigt weiterhin den Titel der Seite. Wenn leer, wird der Titel der Seite verwendet."
 
-#: assets/scripts/editor.js:109
+#: assets/scripts/editor.js:119
 msgid "Shown in search results and when the page is shared. Best between 120 and 160 characters."
 msgstr "Wird in Suchergebnissen und beim Teilen der Seite angezeigt. Am besten zwischen 120 und 160 Zeichen."
 

@@ -12,6 +12,11 @@ A lean SEO plugin for WordPress by Say Hello GmbH. It adds what WordPress core i
 - **Open Graph and X (Twitter):** `og:title`, `og:description`, `og:url`, `og:type`, `og:site_name`, `og:locale` and `og:image` with its size and alt text. Posts also get `article:published_time` and `article:modified_time`. The X card is `summary_large_image` when there is an image.
 - **Social image:** the page's own image is used first. If it has none, the featured image is used, then the default image from the settings.
 - **Author and publisher:** `<meta name="author">` and `<meta name="publisher">` are on every page. Posts also get `article:author` and `article:publisher`. By default, the website itself is both publisher and author. Both can be changed in the settings.
+- **Exclude from search:** a checkbox in the SEO panel, and the row action “Exclude from search” / “Include in search” in the admin lists, which also show “Excluded from search” after the title. An excluded page:
+	- gets `noindex, follow`, as a robots meta tag and as an `X-Robots-Tag` header
+	- is left out of the XML sitemap
+	- is left out of the Relevanssi index, straight away when the setting changes
+	- can be left out of a site search with `ExcludeFromSearch::metaQueryClause()` (see below)
 - **SEO column in the admin lists:** the lists of all post types with SEO fields get an "SEO" column before the date, with the SEO title in bold and the meta description below it. It can be switched off in the settings.
 - **Title of the front page:** WordPress adds the tagline to the front page title. The plugin leaves the tagline out unless it is switched on in the settings.
 - **Structured data:** a JSON-LD graph on the front page and on single pages and posts:
@@ -69,6 +74,9 @@ These post meta fields are protected, so they don't show in the Custom Fields bo
 - `_shp_seo_title`: string
 - `_shp_seo_description`: string
 - `_shp_seo_image`: attachment ID
+- `_shp_seo_exclude_from_search`: boolean
+
+The first time it runs, the plugin copies the setting `_sht_exclude_from_search` of Say Hello themes to `_shp_seo_exclude_from_search`. The theme's values are kept. The option `shp_seo_legacy_exclusion_migrated` records when this happened.
 
 ## Filters
 
@@ -80,7 +88,17 @@ These post meta fields are protected, so they don't show in the Custom Fields bo
 - `shp_seo_open_graph` (`array $tags, array $data`): the Open Graph tags as `property => content`. A tag with empty content is left out.
 - `shp_seo_publisher` (`array $publisher`): the publisher, with `type` (`Organization` or `Person`), `id`, `name` and `url`.
 - `shp_seo_author` (`?array $author, WP_Post $post`): the author of a page or post, with `id`, `name` and `url`. Return null for no author.
+- `shp_seo_legacy_exclude_meta_key` (`string`): the meta key of the old setting which is copied once. Default: `_sht_exclude_from_search`.
 - `shp_seo_schema` (`array $schema`): the JSON-LD. Return an empty array to leave it out.
+
+## Actions
+
+- `shp_seo_exclusion_changed` (`int $post_id, bool $excluded`): fires when “Exclude from search” of a post changes. Use it, for example, to clear a cache of the site search.
+
+## For themes
+
+- `Shp\Seo\Package\ExcludeFromSearch::isExcluded($post)`: is the post excluded from search?
+- `Shp\Seo\Package\ExcludeFromSearch::metaQueryClause()`: a `meta_query` clause which leaves excluded posts out of a `WP_Query`. Check with `class_exists()` first, in case the plugin isn't active.
 
 ## Updates and releases
 
