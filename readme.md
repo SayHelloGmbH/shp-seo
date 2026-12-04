@@ -12,6 +12,7 @@ A lean SEO plugin for WordPress by Say Hello GmbH. It adds what WordPress core i
 - **Open Graph and X (Twitter):** `og:title`, `og:description`, `og:url`, `og:type`, `og:site_name`, `og:locale` and `og:image` with its size and alt text. Posts also get `article:published_time` and `article:modified_time`. The X card is `summary_large_image` when there is an image.
 - **Social image:** the page's own image is used first. If it has none, the featured image is used, then the default image from the settings.
 - **Author and publisher:** `<meta name="author">` and `<meta name="publisher">` are on every page. Posts also get `article:author` and `article:publisher`. By default, the website itself is both publisher and author. Both can be changed in the settings.
+- **SEO column in the admin lists:** the lists of all post types with SEO fields get an "SEO" column before the date, with the SEO title in bold and the meta description below it. It can be switched off in the settings.
 - **Title of the front page:** WordPress adds the tagline to the front page title. The plugin leaves the tagline out unless it is switched on in the settings.
 - **Structured data:** a JSON-LD graph on the front page and on single pages and posts:
 	- `WebSite`
@@ -30,6 +31,7 @@ The settings are under Settings > SEO, in the option `shp_seo`:
 - Default social image.
 - Logo, for the structured data.
 - Whether the tagline is added to the title of the front page.
+- Whether the SEO column is shown in the admin lists (on by default).
 - Publisher: this website (the default), another organisation or a person, with its name and website. Optionally a Facebook page for `article:publisher`.
 - Author: the publisher (the default), the WordPress user who wrote the page or post, or a fixed name.
 

@@ -40,6 +40,7 @@ class Settings
 			'image' => 0,
 			'logo' => 0,
 			'tagline_in_title' => false,
+			'admin_columns' => true,
 			'publisher' => 'website',
 			'publisher_name' => '',
 			'publisher_url' => '',
@@ -72,6 +73,7 @@ class Settings
 			'help' => __('The logo of the organisation in the structured data for search engines. A square image, at least 112 × 112 pixels. If empty, the site icon is used.', 'shp-seo'),
 		]);
 		add_settings_field('tagline_in_title', __('Title of the front page', 'shp-seo'), [$this, 'renderTagline'], self::PAGE, 'general');
+		add_settings_field('admin_columns', __('Admin lists', 'shp-seo'), [$this, 'renderAdminColumns'], self::PAGE, 'general');
 
 		add_settings_section('publisher', __('Publisher and author', 'shp-seo'), [$this, 'renderPublisherIntro'], self::PAGE);
 
@@ -137,6 +139,7 @@ class Settings
 			'image' => absint($input['image'] ?? 0),
 			'logo' => absint($input['logo'] ?? 0),
 			'tagline_in_title' => ! empty($input['tagline_in_title']),
+			'admin_columns' => ! empty($input['admin_columns']),
 			'publisher' => in_array($input['publisher'] ?? '', ['website', 'organization', 'person'], true) ? $input['publisher'] : 'website',
 			'publisher_name' => sanitize_text_field($input['publisher_name'] ?? ''),
 			'publisher_url' => esc_url_raw(trim($input['publisher_url'] ?? '')),
@@ -253,6 +256,20 @@ class Settings
 			checked((bool) Plugin::setting('tagline_in_title'), true, false),
 			esc_html__('Add the tagline to the title of the front page', 'shp-seo'),
 			esc_html__('WordPress adds the tagline (Settings > General) to the title of the front page. This plugin leaves it out unless this is checked.', 'shp-seo')
+		);
+	}
+
+	/**
+	 * @return void
+	 */
+	public function renderAdminColumns(): void
+	{
+		printf(
+			'<label><input type="checkbox" name="%1$s[admin_columns]" value="1" %2$s> %3$s</label><p class="description">%4$s</p>',
+			esc_attr(Plugin::OPTION),
+			checked((bool) Plugin::setting('admin_columns'), true, false),
+			esc_html__('Show SEO columns in WordPress Admin', 'shp-seo'),
+			esc_html__('Adds a column with the SEO title and description to the lists of pages, posts and other post types with SEO fields.', 'shp-seo')
 		);
 	}
 
