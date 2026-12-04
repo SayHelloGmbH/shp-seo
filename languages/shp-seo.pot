@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T17:59:55+00:00\n"
-"Project-Id-Version: Say Hello SEO 1.0.0\n"
+"POT-Creation-Date: 2026-12-04T18:29:40+00:00\n"
+"Project-Id-Version: Say Hello SEO 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shp-seo\n"
 "X-Domain: shp-seo\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -39,106 +39,115 @@ msgstr ""
 msgid "https://sayhello.ch/"
 msgstr ""
 
-#: src/Migration/Yoast.php:133
+#: src/Migration/Yoast.php:134
 msgid "Will be copied"
 msgstr ""
 
-#: src/Migration/Yoast.php:133
+#: src/Migration/Yoast.php:134
 msgid "Copied"
 msgstr ""
 
-#: src/Migration/Yoast.php:134
+#: src/Migration/Yoast.php:135
 msgid "Kept: already has a value"
 msgstr ""
 
-#: src/Migration/Yoast.php:135
+#: src/Migration/Yoast.php:136
 msgid "Skipped: same as the default"
 msgstr ""
 
-#: src/Migration/Yoast.php:136
+#: src/Migration/Yoast.php:137
 msgid "Skipped: empty"
 msgstr ""
 
-#: src/Migration/Yoast.php:137
+#: src/Migration/Yoast.php:138
 msgid "Skipped: already copied"
 msgstr ""
 
-#: src/Migration/Yoast.php:149
-#: assets/scripts/editor.js:93
+#: src/Migration/Yoast.php:150
+#: assets/scripts/editor.js:103
 msgid "SEO title"
 msgstr ""
 
-#: src/Migration/Yoast.php:150
-#: assets/scripts/editor.js:102
+#: src/Migration/Yoast.php:151
+#: assets/scripts/editor.js:112
 msgid "Meta description"
 msgstr ""
 
-#: src/Migration/Yoast.php:151
-#: assets/scripts/editor.js:39
+#: src/Migration/Yoast.php:152
+#: assets/scripts/editor.js:40
 msgid "Social image"
 msgstr ""
 
-#: src/Migration/Yoast.php:152
-#: src/Package/Settings.php:66
-msgid "Description of the website"
-msgstr ""
-
 #: src/Migration/Yoast.php:153
-#: src/Package/Settings.php:67
-msgid "Default social image"
+#: assets/scripts/editor.js:94
+msgid "Exclude from search"
 msgstr ""
 
 #: src/Migration/Yoast.php:154
-#: src/Package/Settings.php:71
-msgid "Logo"
+#: src/Package/Settings.php:90
+msgid "Description of the website"
 msgstr ""
 
 #: src/Migration/Yoast.php:155
-#: src/Package/Settings.php:93
-msgid "Name of the publisher"
+#: src/Package/Settings.php:91
+msgid "Default social image"
 msgstr ""
 
 #: src/Migration/Yoast.php:156
-#: src/Package/Settings.php:106
+#: src/Package/Settings.php:95
+msgid "Logo"
+msgstr ""
+
+#: src/Migration/Yoast.php:157
+#: src/Package/Settings.php:117
+msgid "Name of the publisher"
+msgstr ""
+
+#: src/Migration/Yoast.php:158
+#: src/Package/Settings.php:130
 msgid "Facebook page"
 msgstr ""
 
-#: src/Migration/Yoast.php:354
+#: src/Migration/Yoast.php:314
+msgctxt "Value in the migration report"
+msgid "Yes (noindex in Yoast)"
+msgstr ""
+
+#: src/Migration/Yoast.php:381
 msgid "In Yoast, the website belongs to a person. The publisher was not copied: set it in the SEO settings."
 msgstr ""
 
-#: src/Migration/Yoast.php:368
+#: src/Migration/Yoast.php:395
 msgid "The SEO title of the front page (a list of posts) was not copied: this plugin uses the name of the website there."
 msgstr ""
 
-#: src/Migration/Yoast.php:392
+#: src/Migration/Yoast.php:419
+#: src/Package/MigrationPage.php:231
 msgid "Settings"
 msgstr ""
 
-#. translators: %d: number of posts
-#: src/Migration/Yoast.php:417
+#. translators: %s: name of the post type, e.g. "Pages"
+#: src/Migration/Yoast.php:452
 #, php-format
-msgid "%d post is set to noindex in Yoast. This plugin leaves that to WordPress and the theme: set it there again."
-msgid_plural "%d posts are set to noindex in Yoast. This plugin leaves that to WordPress and the theme: set them there again."
-msgstr[0] ""
-msgstr[1] ""
+msgid "In Yoast’s settings, all “%s” are set to noindex. This was not copied: set “Exclude from search” on each one if needed."
+msgstr ""
 
 #. translators: %d: number of posts
-#: src/Migration/Yoast.php:425
+#: src/Migration/Yoast.php:460
 #, php-format
 msgid "%d post has its own canonical URL in Yoast. This plugin uses the URL WordPress gives the post."
 msgid_plural "%d posts have their own canonical URL in Yoast. This plugin uses the URL WordPress gives each post."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Migration/Yoast.php:431
+#: src/Migration/Yoast.php:466
 msgid "Yoast has SEO data for categories or tags. This plugin uses the description of the category or tag, so this data was not copied."
 msgstr ""
 
 #: src/Package/AdminColumns.php:50
-#: src/Package/Settings.php:158
-#: src/Package/Settings.php:159
-#: assets/scripts/editor.js:86
+#: src/Package/Settings.php:182
+#: src/Package/Settings.php:183
+#: assets/scripts/editor.js:87
 msgid "SEO"
 msgstr ""
 
@@ -178,164 +187,241 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: src/Package/MigrationPage.php:34
-#: src/Package/MigrationPage.php:35
+#: src/Package/ExcludeFromSearch.php:239
+msgctxt "Row action in the admin list"
+msgid "Include in search"
+msgstr ""
+
+#: src/Package/ExcludeFromSearch.php:240
+msgctxt "Row action in the admin list"
+msgid "Exclude from search"
+msgstr ""
+
+#: src/Package/ExcludeFromSearch.php:257
+msgctxt "Post state in the admin list"
+msgid "Excluded from search"
+msgstr ""
+
+#: src/Package/ExcludeFromSearch.php:277
+msgctxt "Error message of the row action"
+msgid "You are not allowed to change this."
+msgstr ""
+
+#. translators: %s: title of the page
+#: src/Package/ExcludeFromSearch.php:313
+#, php-format
+msgctxt "Admin notice after the row action"
+msgid "«%s» is now excluded from search, set to noindex for search engines and left out of the sitemap."
+msgstr ""
+
+#. translators: %s: title of the page
+#: src/Package/ExcludeFromSearch.php:316
+#, php-format
+msgctxt "Admin notice after the row action"
+msgid "«%s» is now included in search again."
+msgstr ""
+
+#: src/Package/MigrationPage.php:54
+msgctxt "Link on the plugins screen"
+msgid "Tools"
+msgstr ""
+
+#: src/Package/MigrationPage.php:69
+#: src/Package/MigrationPage.php:70
 msgid "SEO migration"
 msgstr ""
 
-#: src/Package/MigrationPage.php:60
+#: src/Package/MigrationPage.php:95
 msgid "Sorry, you are not allowed to do this."
 msgstr ""
 
-#: src/Package/MigrationPage.php:78
-msgid "Copies the SEO title, meta description and social image of each page and post from Yoast SEO, and the description of the website, the default social image and the logo from its settings. Yoast’s variables, such as %%title%% or %%sitename%%, are replaced with their values."
+#: src/Package/MigrationPage.php:113
+msgid "Migration from Yoast SEO"
 msgstr ""
 
-#: src/Package/MigrationPage.php:79
+#: src/Package/MigrationPage.php:115
+msgid "Copies the SEO title, meta description, social image and noindex setting of each page and post from Yoast SEO, and the description of the website, the default social image and the logo from its settings. Yoast’s variables, such as %%title%% or %%sitename%%, are replaced with their values."
+msgstr ""
+
+#: src/Package/MigrationPage.php:116
 msgid "Yoast’s data isn’t changed or deleted, so the migration can be repeated. Yoast SEO can still be active while it runs. Deactivate it afterwards."
 msgstr ""
 
-#: src/Package/MigrationPage.php:82
-msgid "There is no data from Yoast SEO in the database."
-msgstr ""
-
-#: src/Package/MigrationPage.php:89
-msgid "Replace values which are already set in this plugin"
-msgstr ""
-
-#: src/Package/MigrationPage.php:93
-#: src/Package/MigrationPage.php:120
-msgid "Preview"
-msgstr ""
-
-#: src/Package/MigrationPage.php:94
-msgid "Migrate"
-msgstr ""
-
-#: src/Package/MigrationPage.php:120
-msgid "Result"
+#: src/Package/MigrationPage.php:119
+msgid "Yoast SEO is not active. Its data is read directly from the database, so the migration also works without it."
 msgstr ""
 
 #: src/Package/MigrationPage.php:123
+msgid "There is no data from Yoast SEO in the database."
+msgstr ""
+
+#: src/Package/MigrationPage.php:130
+msgid "Replace values which are already set in this plugin"
+msgstr ""
+
+#: src/Package/MigrationPage.php:134
+#: src/Package/MigrationPage.php:162
+msgid "Preview"
+msgstr ""
+
+#: src/Package/MigrationPage.php:135
+msgid "Migrate"
+msgstr ""
+
+#: src/Package/MigrationPage.php:162
+msgid "Result"
+msgstr ""
+
+#: src/Package/MigrationPage.php:165
 msgid "Nothing found to copy."
 msgstr ""
 
-#: src/Package/MigrationPage.php:133
+#: src/Package/MigrationPage.php:175
 msgid "Not copied"
 msgstr ""
 
-#: src/Package/Settings.php:69
+#: src/Package/MigrationPage.php:202
+msgctxt "Column of the migration report"
+msgid "Page or post"
+msgstr ""
+
+#: src/Package/MigrationPage.php:234
+msgctxt "Column of the migration report"
+msgid "Setting"
+msgstr ""
+
+#: src/Package/MigrationPage.php:235
+msgctxt "Column of the migration report"
+msgid "Value"
+msgstr ""
+
+#: src/Package/Settings.php:51
+msgctxt "Link on the plugins screen"
+msgid "Settings"
+msgstr ""
+
+#: src/Package/Settings.php:93
 msgid "Shown when a link to the website is shared, if the page has no social image and no featured image. Best at least 1200 × 630 pixels."
 msgstr ""
 
-#: src/Package/Settings.php:73
+#: src/Package/Settings.php:97
 msgid "The logo of the organisation in the structured data for search engines. A square image, at least 112 × 112 pixels. If empty, the site icon is used."
 msgstr ""
 
-#: src/Package/Settings.php:75
+#: src/Package/Settings.php:99
 msgid "Title of the front page"
 msgstr ""
 
-#: src/Package/Settings.php:76
+#: src/Package/Settings.php:100
 msgid "Admin lists"
 msgstr ""
 
-#: src/Package/Settings.php:78
+#: src/Package/Settings.php:102
 msgid "Publisher and author"
 msgstr ""
 
-#: src/Package/Settings.php:80
+#: src/Package/Settings.php:104
 msgid "Publisher"
 msgstr ""
 
 #. translators: 1: name of the website, 2: its URL
-#: src/Package/Settings.php:85
+#: src/Package/Settings.php:109
 #, php-format
 msgid "This website (%1$s, %2$s)"
 msgstr ""
 
-#: src/Package/Settings.php:89
+#: src/Package/Settings.php:113
 msgid "Another organisation"
 msgstr ""
 
-#: src/Package/Settings.php:90
+#: src/Package/Settings.php:114
 msgid "A person"
 msgstr ""
 
-#: src/Package/Settings.php:99
+#: src/Package/Settings.php:123
 msgid "Website of the publisher"
 msgstr ""
 
-#: src/Package/Settings.php:111
+#: src/Package/Settings.php:135
 msgid "Optional. Facebook shows the publisher of posts (article:publisher) with a link to this page. If empty, the website of the publisher is used."
 msgstr ""
 
-#: src/Package/Settings.php:113
+#: src/Package/Settings.php:137
 msgid "Author"
 msgstr ""
 
-#: src/Package/Settings.php:116
+#: src/Package/Settings.php:140
 msgid "The publisher"
 msgstr ""
 
-#: src/Package/Settings.php:117
+#: src/Package/Settings.php:141
 msgid "The WordPress user who wrote the page or post"
 msgstr ""
 
-#: src/Package/Settings.php:118
+#: src/Package/Settings.php:142
 msgid "A fixed name"
 msgstr ""
 
-#: src/Package/Settings.php:120
+#: src/Package/Settings.php:144
 msgid "For the WordPress user, the “Display name publicly as” of their profile is used, with their website or their author archive. Check that it isn’t their login name."
 msgstr ""
 
-#: src/Package/Settings.php:122
+#: src/Package/Settings.php:146
 msgid "Name of the author"
 msgstr ""
 
-#: src/Package/Settings.php:199
+#: src/Package/Settings.php:223
 msgid "The SEO title, description and social image of each page are set in the “SEO” panel of the page’s settings in the editor."
 msgstr ""
 
-#: src/Package/Settings.php:220
+#: src/Package/Settings.php:244
 msgid "The meta description of the front page, unless the front page has its own. Best between 120 and 160 characters."
 msgstr ""
 
-#: src/Package/Settings.php:241
-#: assets/scripts/editor.js:56
+#: src/Package/Settings.php:265
+#: assets/scripts/editor.js:57
 #: assets/scripts/settings.js:32
 msgid "Choose image"
 msgstr ""
 
-#: src/Package/Settings.php:242
+#: src/Package/Settings.php:266
 msgid "Remove image"
 msgstr ""
 
-#: src/Package/Settings.php:257
+#: src/Package/Settings.php:281
 msgid "Add the tagline to the title of the front page"
 msgstr ""
 
-#: src/Package/Settings.php:258
+#: src/Package/Settings.php:282
 msgid "WordPress adds the tagline (Settings > General) to the title of the front page. This plugin leaves it out unless this is checked."
 msgstr ""
 
-#: src/Package/Settings.php:271
+#: src/Package/Settings.php:295
 msgid "Show SEO columns in WordPress Admin"
 msgstr ""
 
-#: src/Package/Settings.php:272
+#: src/Package/Settings.php:296
 msgid "Adds a column with the SEO title and description to the lists of pages, posts and other post types with SEO fields."
 msgstr ""
 
-#: src/Package/Settings.php:283
+#: src/Package/Settings.php:307
 msgid "Shown to search engines and social networks in the author and publisher tags and in the structured data of each page. By default, the website itself is the publisher and the author."
 msgstr ""
 
-#. translators: %s: name of the other SEO plugin
-#: src/Plugin.php:130
+#. translators: %s: name(s) of the other SEO plugin(s)
+#: src/Plugin.php:166
 #, php-format
-msgid "Say Hello SEO does nothing while %s is active."
+msgid "Say Hello SEO and %s are both active. Only one SEO plugin should be active, so the features of Say Hello SEO are suppressed. Deactivate one of them."
+msgid_plural "Say Hello SEO, %s are all active. Only one SEO plugin should be active, so the features of Say Hello SEO are suppressed. Deactivate all but one of them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Plugin.php:181
+msgid "Copy the SEO data from Yoast SEO first"
+msgstr ""
+
+#: src/Plugin.php:184
+msgid "Go to the plugins"
 msgstr ""
 
 #: src/Updater.php:182
@@ -343,34 +429,38 @@ msgid "The update could not be moved into the plugin folder."
 msgstr ""
 
 #. translators: 1: number of characters, 2: recommended maximum
-#: assets/scripts/editor.js:25
+#: assets/scripts/editor.js:26
 #, js-format
 msgid "%1$d of %2$d character"
 msgid_plural "%1$d of %2$d characters"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/scripts/editor.js:41
+#: assets/scripts/editor.js:42
 msgid "Shown when the page is shared. If empty, the featured image is used."
 msgstr ""
 
-#: assets/scripts/editor.js:42
+#: assets/scripts/editor.js:43
 msgid "Shown when the page is shared. If empty, the default image from the SEO settings is used."
 msgstr ""
 
-#: assets/scripts/editor.js:56
+#: assets/scripts/editor.js:57
 msgid "Replace image"
 msgstr ""
 
-#: assets/scripts/editor.js:57
+#: assets/scripts/editor.js:58
 msgid "Remove"
 msgstr ""
 
-#: assets/scripts/editor.js:97
+#: assets/scripts/editor.js:95
+msgid "Not shown in the search of this website, set to noindex for search engines and left out of the sitemap."
+msgstr ""
+
+#: assets/scripts/editor.js:107
 msgid "Used by search engines and social networks (Open Graph). Not shown to visitors: the browser tab keeps the title of the page. If empty, the title of the page is used."
 msgstr ""
 
-#: assets/scripts/editor.js:109
+#: assets/scripts/editor.js:119
 msgid "Shown in search results and when the page is shared. Best between 120 and 160 characters."
 msgstr ""
 

@@ -6,6 +6,7 @@ use Shp\Seo\Package\AdminColumns;
 use Shp\Seo\Package\Cli;
 use Shp\Seo\Package\Deactivation;
 use Shp\Seo\Package\Editor;
+use Shp\Seo\Package\ExcludeFromSearch;
 use Shp\Seo\Package\Head;
 use Shp\Seo\Package\Meta;
 use Shp\Seo\Package\MigrationPage;
@@ -25,6 +26,7 @@ class Plugin
 	public const META_TITLE = '_shp_seo_title';
 	public const META_DESCRIPTION = '_shp_seo_description';
 	public const META_IMAGE = '_shp_seo_image';
+	public const META_EXCLUDE = '_shp_seo_exclude_from_search';
 
 	/**
 	 * Option holding the settings (an array, see Settings::defaults())
@@ -69,10 +71,12 @@ class Plugin
 	public function startPackages(): void
 	{
 		// The migration from Yoast SEO also runs while Yoast is still active,
-		// and the question whether to delete the data when deactivating
-		(new MigrationPage())->run();
+		// the settings can be prepared before switching, and the question
+		// whether to delete the data when deactivating
+		(new MigrationPage($this->file))->run();
 		(new Cli())->run();
 		(new Deactivation($this->file))->run();
+		(new Settings($this->file))->run();
 
 		if (self::otherSeoPlugin()) {
 			add_action('admin_notices', [$this, 'showConflictNotice']);
@@ -80,10 +84,55 @@ class Plugin
 		}
 
 		(new Meta())->run();
+		(new ExcludeFromSearch())->run();
 		(new Editor($this->file))->run();
-		(new Settings($this->file))->run();
 		(new AdminColumns())->run();
 		(new Head())->run();
+	}
+
+	/**
+	 * Well-known SEO plugins: name => [constant it defines, plugin files]
+	 *
+	 * @return array<string, array{0: string, 1: string[]}>
+	 */
+	private static function knownSeoPlugins(): array
+	{
+		return (array) apply_filters('shp_seo_other_seo_plugins', [
+			'Yoast SEO' => ['WPSEO_VERSION', ['wordpress-seo/wp-seo.php', 'wordpress-seo-premium/wp-seo-premium.php']],
+			'Rank Math' => ['RANK_MATH_VERSION', ['seo-by-rank-math/rank-math.php']],
+			'All in One SEO' => ['AIOSEO_VERSION', ['all-in-one-seo-pack/all_in_one_seo_pack.php', 'all-in-one-seo-pack-pro/all_in_one_seo_pack.php']],
+			'SEOPress' => ['SEOPRESS_VERSION', ['wp-seopress/seopress.php']],
+			'The SEO Framework' => ['THE_SEO_FRAMEWORK_VERSION', ['autodescription/autodescription.php']],
+			'Slim SEO' => ['SLIM_SEO_VER', ['slim-seo/slim-seo.php']],
+			'Squirrly SEO' => ['SQ_VERSION', ['squirrly-seo/squirrly.php']],
+			'SmartCrawl' => ['SMARTCRAWL_VERSION', ['smartcrawl-seo/wpmu-dev-seo.php']],
+			'WP Meta SEO' => ['WPMSEO_VERSION', ['wp-meta-seo/wp-meta-seo.php']],
+		]);
+	}
+
+	/**
+	 * The names of the other active SEO plugins: recognised by the constant
+	 * they define or by their plugin file in the list of active plugins
+	 *
+	 * @return string[]
+	 */
+	public static function otherSeoPlugins(): array
+	{
+		$active = (array) get_option('active_plugins', []);
+
+		if (is_multisite()) {
+			$active = array_merge($active, array_keys((array) get_site_option('active_sitewide_plugins', [])));
+		}
+
+		$found = [];
+
+		foreach (self::knownSeoPlugins() as $name => [$constant, $files]) {
+			if (defined($constant) || array_intersect($files, $active)) {
+				$found[] = $name;
+			}
+		}
+
+		return $found;
 	}
 
 	/**
@@ -93,44 +142,49 @@ class Plugin
 	 */
 	public static function otherSeoPlugin(): string
 	{
-		$plugins = [
-			'WPSEO_VERSION' => 'Yoast SEO',
-			'RANK_MATH_VERSION' => 'Rank Math',
-			'AIOSEO_VERSION' => 'All in One SEO',
-			'SEOPRESS_VERSION' => 'SEOPress',
-			'THE_SEO_FRAMEWORK_VERSION' => 'The SEO Framework',
-		];
-
-		foreach ($plugins as $constant => $name) {
-			if (defined($constant)) {
-				return $name;
-			}
-		}
-
-		return '';
+		return self::otherSeoPlugins()[0] ?? '';
 	}
 
 	/**
-	 * Tells administrators on the plugins screen that this plugin is switched off
+	 * An error notice on all admin screens for users who can manage plugins:
+	 * two SEO plugins would print the description and Open Graph tags twice,
+	 * so the features of this plugin are suppressed
 	 *
 	 * @return void
 	 */
 	public function showConflictNotice(): void
 	{
-		$screen = get_current_screen();
-
-		if (! $screen || $screen->id !== 'plugins' || ! current_user_can('activate_plugins')) {
+		if (! current_user_can('activate_plugins')) {
 			return;
 		}
 
-		printf(
-			'<div class="notice notice-warning"><p>%s</p></div>',
-			esc_html(sprintf(
-				/* translators: %s: name of the other SEO plugin */
-				__('Say Hello SEO does nothing while %s is active.', 'shp-seo'),
-				self::otherSeoPlugin()
-			))
+		$others = self::otherSeoPlugins();
+		$names = wp_sprintf_l('%l', $others);
+
+		$message = sprintf(
+			/* translators: %s: name(s) of the other SEO plugin(s) */
+			_n(
+				'Say Hello SEO and %s are both active. Only one SEO plugin should be active, so the features of Say Hello SEO are suppressed. Deactivate one of them.',
+				'Say Hello SEO, %s are all active. Only one SEO plugin should be active, so the features of Say Hello SEO are suppressed. Deactivate all but one of them.',
+				count($others),
+				'shp-seo'
+			),
+			$names
 		);
+
+		$link = '';
+
+		if (in_array('Yoast SEO', $others, true) && current_user_can('manage_options')) {
+			$link = sprintf(
+				' <a href="%s">%s</a>',
+				esc_url(admin_url('tools.php?page=shp-seo-migration')),
+				esc_html__('Copy the SEO data from Yoast SEO first', 'shp-seo')
+			);
+		} elseif (current_user_can('activate_plugins')) {
+			$link = sprintf(' <a href="%s">%s</a>', esc_url(admin_url('plugins.php')), esc_html__('Go to the plugins', 'shp-seo'));
+		}
+
+		printf('<div class="notice notice-error"><p>%s%s</p></div>', esc_html($message), $link); // phpcs:ignore WordPress.Security.EscapeOutput -- $link is escaped above
 	}
 
 	/**
