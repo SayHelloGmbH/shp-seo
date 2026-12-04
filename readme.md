@@ -16,7 +16,7 @@ A lean SEO plugin for WordPress by Say Hello GmbH. It adds what WordPress core i
 
 These are left to WordPress core: the canonical URL, the robots meta tag (`wp_robots`) and the XML sitemaps (`wp-sitemap.xml`).
 
-If Yoast SEO, Rank Math, All in One SEO, SEOPress or The SEO Framework is active, this plugin does nothing and shows a notice on the plugins screen.
+If Yoast SEO, Rank Math, All in One SEO, SEOPress or The SEO Framework is active, this plugin does nothing and shows a notice on the plugins screen. The only exception is the migration from Yoast.
 
 ## Settings
 
@@ -26,6 +26,31 @@ The settings are under Settings > SEO, in the option `shp_seo`:
 - Default social image.
 - Logo, for the structured data.
 - Whether the tagline is added to the title of the front page.
+
+## Migrating from Yoast SEO
+
+The migration is under Tools > SEO migration, or you can run it with WP-CLI:
+
+```
+wp shp-seo migrate-yoast --dry-run   # only show what would be copied
+wp shp-seo migrate-yoast             # copy
+wp shp-seo migrate-yoast --overwrite # also replace values which are already set
+```
+
+`--format=table|csv|json|yaml` sets the format of the list.
+
+- **Copied from each post:** the SEO title, the meta description and the social image. If there is no Open Graph image, the X image is used.
+- **Copied from Yoast's settings:**
+	- the description of the front page, which becomes the description of the website
+	- the default social image
+	- the logo, if the website is an organisation
+- **Yoast variables:** values such as `%%title%%`, `%%sep%%`, `%%sitename%%`, `%%excerpt%%`, `%%primary_category%%` and `%%cf_…%%` are replaced with their values. Variables with no value outside Yoast, such as `%%page%%`, are removed, along with any separators left over.
+- **Skipped:**
+	- titles which are only the default, such as page title, separator and site name
+	- social images which are the same as the featured image
+	- values already set in this plugin, unless `--overwrite` is used
+- **Not copied, and listed in the report instead:** noindex settings, canonical URLs, Yoast's data for categories and tags, and the title of a front page that is a list of posts.
+- **Yoast's own data:** it is never changed or deleted. The migration can be repeated, and it also works while Yoast SEO is active, so run it first and deactivate Yoast afterwards.
 
 ## Data
 

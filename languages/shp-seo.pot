@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T17:24:29+00:00\n"
+"POT-Creation-Date: 2026-12-04T17:24:30+00:00\n"
 "Project-Id-Version: Say Hello SEO 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shp-seo\n"
 "X-Domain: shp-seo\n"
@@ -39,20 +39,136 @@ msgstr ""
 msgid "https://sayhello.ch/"
 msgstr ""
 
+#: src/Migration/Yoast.php:133
+msgid "Will be copied"
+msgstr ""
+
+#: src/Migration/Yoast.php:133
+msgid "Copied"
+msgstr ""
+
+#: src/Migration/Yoast.php:134
+msgid "Kept: already has a value"
+msgstr ""
+
+#: src/Migration/Yoast.php:135
+msgid "Skipped: same as the default"
+msgstr ""
+
+#: src/Migration/Yoast.php:136
+msgid "Skipped: empty"
+msgstr ""
+
+#: src/Migration/Yoast.php:137
+msgid "Skipped: already copied"
+msgstr ""
+
+#: src/Migration/Yoast.php:149
+#: assets/scripts/editor.js:93
+msgid "SEO title"
+msgstr ""
+
+#: src/Migration/Yoast.php:150
+#: assets/scripts/editor.js:102
+msgid "Meta description"
+msgstr ""
+
+#: src/Migration/Yoast.php:151
+#: assets/scripts/editor.js:39
+msgid "Social image"
+msgstr ""
+
+#: src/Migration/Yoast.php:152
 #: src/Package/Settings.php:58
 msgid "Description of the website"
 msgstr ""
 
+#: src/Migration/Yoast.php:153
 #: src/Package/Settings.php:59
 msgid "Default social image"
 msgstr ""
 
-#: src/Package/Settings.php:61
-msgid "Shown when a link to the website is shared, if the page has no social image and no featured image. Best at least 1200 × 630 pixels."
-msgstr ""
-
+#: src/Migration/Yoast.php:154
 #: src/Package/Settings.php:63
 msgid "Logo"
+msgstr ""
+
+#: src/Migration/Yoast.php:342
+msgid "The SEO title of the front page (a list of posts) was not copied: this plugin uses the name of the website there."
+msgstr ""
+
+#: src/Migration/Yoast.php:366
+msgid "Settings"
+msgstr ""
+
+#. translators: %d: number of posts
+#: src/Migration/Yoast.php:391
+#, php-format
+msgid "%d post is set to noindex in Yoast. This plugin leaves that to WordPress and the theme: set it there again."
+msgid_plural "%d posts are set to noindex in Yoast. This plugin leaves that to WordPress and the theme: set them there again."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of posts
+#: src/Migration/Yoast.php:399
+#, php-format
+msgid "%d post has its own canonical URL in Yoast. This plugin uses the URL WordPress gives the post."
+msgid_plural "%d posts have their own canonical URL in Yoast. This plugin uses the URL WordPress gives each post."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Migration/Yoast.php:405
+msgid "Yoast has SEO data for categories or tags. This plugin uses the description of the category or tag, so this data was not copied."
+msgstr ""
+
+#: src/Package/MigrationPage.php:34
+#: src/Package/MigrationPage.php:35
+msgid "SEO migration"
+msgstr ""
+
+#: src/Package/MigrationPage.php:60
+msgid "Sorry, you are not allowed to do this."
+msgstr ""
+
+#: src/Package/MigrationPage.php:78
+msgid "Copies the SEO title, meta description and social image of each page and post from Yoast SEO, and the description of the website, the default social image and the logo from its settings. Yoast’s variables, such as %%title%% or %%sitename%%, are replaced with their values."
+msgstr ""
+
+#: src/Package/MigrationPage.php:79
+msgid "Yoast’s data isn’t changed or deleted, so the migration can be repeated. Yoast SEO can still be active while it runs. Deactivate it afterwards."
+msgstr ""
+
+#: src/Package/MigrationPage.php:82
+msgid "There is no data from Yoast SEO in the database."
+msgstr ""
+
+#: src/Package/MigrationPage.php:89
+msgid "Replace values which are already set in this plugin"
+msgstr ""
+
+#: src/Package/MigrationPage.php:93
+#: src/Package/MigrationPage.php:120
+msgid "Preview"
+msgstr ""
+
+#: src/Package/MigrationPage.php:94
+msgid "Migrate"
+msgstr ""
+
+#: src/Package/MigrationPage.php:120
+msgid "Result"
+msgstr ""
+
+#: src/Package/MigrationPage.php:123
+msgid "Nothing found to copy."
+msgstr ""
+
+#: src/Package/MigrationPage.php:133
+msgid "Not copied"
+msgstr ""
+
+#: src/Package/Settings.php:61
+msgid "Shown when a link to the website is shared, if the page has no social image and no featured image. Best at least 1200 × 630 pixels."
 msgstr ""
 
 #: src/Package/Settings.php:65
@@ -96,7 +212,7 @@ msgid "WordPress adds the tagline (Settings > General) to the title of the front
 msgstr ""
 
 #. translators: %s: name of the other SEO plugin
-#: src/Plugin.php:119
+#: src/Plugin.php:125
 #, php-format
 msgid "Say Hello SEO does nothing while %s is active."
 msgstr ""
@@ -112,10 +228,6 @@ msgid "%1$d of %2$d character"
 msgid_plural "%1$d of %2$d characters"
 msgstr[0] ""
 msgstr[1] ""
-
-#: assets/scripts/editor.js:39
-msgid "Social image"
-msgstr ""
 
 #: assets/scripts/editor.js:41
 msgid "Shown when the page is shared. If empty, the featured image is used."
@@ -133,16 +245,8 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: assets/scripts/editor.js:93
-msgid "SEO title"
-msgstr ""
-
 #: assets/scripts/editor.js:97
 msgid "Replaces the whole title in search results and in the browser tab. If empty, the title of the page and the name of the website are used."
-msgstr ""
-
-#: assets/scripts/editor.js:102
-msgid "Meta description"
 msgstr ""
 
 #: assets/scripts/editor.js:109

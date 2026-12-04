@@ -2,9 +2,11 @@
 
 namespace Shp\Seo;
 
+use Shp\Seo\Package\Cli;
 use Shp\Seo\Package\Editor;
 use Shp\Seo\Package\Head;
 use Shp\Seo\Package\Meta;
+use Shp\Seo\Package\MigrationPage;
 use Shp\Seo\Package\Settings;
 
 /**
@@ -64,6 +66,10 @@ class Plugin
 	 */
 	public function startPackages(): void
 	{
+		// The migration from Yoast SEO also runs while Yoast is still active
+		(new MigrationPage())->run();
+		(new Cli())->run();
+
 		if (self::otherSeoPlugin()) {
 			add_action('admin_notices', [$this, 'showConflictNotice']);
 			return;
