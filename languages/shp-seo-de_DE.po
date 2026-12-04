@@ -9,7 +9,7 @@ msgstr ""
 "PO-Revision-Date: 2026-12-04T17:59:55+00:00\n"
 "POT-Creation-Date: 2026-12-04T17:06:22+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Project-Id-Version: Say Hello SEO 1.0.0\n"
+"Project-Id-Version: Say Hello SEO 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
 "X-Domain: shp-seo\n"
 
