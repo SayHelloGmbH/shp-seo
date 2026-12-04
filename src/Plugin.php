@@ -2,6 +2,7 @@
 
 namespace Shp\Seo;
 
+use Shp\Seo\Package\AdminColumns;
 use Shp\Seo\Package\Cli;
 use Shp\Seo\Package\Deactivation;
 use Shp\Seo\Package\Editor;
@@ -81,6 +82,7 @@ class Plugin
 		(new Meta())->run();
 		(new Editor($this->file))->run();
 		(new Settings($this->file))->run();
+		(new AdminColumns())->run();
 		(new Head())->run();
 	}
 
