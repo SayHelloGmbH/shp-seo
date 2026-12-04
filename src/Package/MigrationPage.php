@@ -110,8 +110,14 @@ class MigrationPage
 		<div class="wrap">
 			<h1><?php echo esc_html(get_admin_page_title()); ?></h1>
 
+			<h2><?php esc_html_e('Migration from Yoast SEO', 'shp-seo'); ?></h2>
+
 			<p><?php esc_html_e('Copies the SEO title, meta description, social image and noindex setting of each page and post from Yoast SEO, and the description of the website, the default social image and the logo from its settings. Yoast’s variables, such as %%title%% or %%sitename%%, are replaced with their values.', 'shp-seo'); ?></p>
 			<p><?php esc_html_e('Yoast’s data isn’t changed or deleted, so the migration can be repeated. Yoast SEO can still be active while it runs. Deactivate it afterwards.', 'shp-seo'); ?></p>
+
+			<?php if (! defined('WPSEO_VERSION')) : ?>
+				<div class="notice notice-info inline"><p><?php esc_html_e('Yoast SEO is not active. Its data is read directly from the database, so the migration also works without it.', 'shp-seo'); ?></p></div>
+			<?php endif; ?>
 
 			<?php if (! Yoast::hasData()) : ?>
 				<div class="notice notice-info inline"><p><?php esc_html_e('There is no data from Yoast SEO in the database.', 'shp-seo'); ?></p></div>

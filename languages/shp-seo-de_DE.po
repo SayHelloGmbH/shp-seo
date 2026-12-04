@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-04T18:29:39+00:00\n"
+"PO-Revision-Date: 2026-12-04T18:29:40+00:00\n"
 "POT-Creation-Date: 2026-12-04T17:06:22+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Say Hello SEO 1.1.0\n"
@@ -121,7 +121,7 @@ msgid "The SEO title of the front page (a list of posts) was not copied: this pl
 msgstr "Der SEO-Titel der Startseite (eine Liste von Beiträgen) wurde nicht übernommen: Dieses Plugin verwendet dort den Namen der Website."
 
 #: src/Migration/Yoast.php:419
-#: src/Package/MigrationPage.php:225
+#: src/Package/MigrationPage.php:231
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -235,53 +235,61 @@ msgid "Sorry, you are not allowed to do this."
 msgstr "Du darfst dies leider nicht tun."
 
 #: src/Package/MigrationPage.php:113
+msgid "Migration from Yoast SEO"
+msgstr "Migration von Yoast SEO"
+
+#: src/Package/MigrationPage.php:115
 msgid "Copies the SEO title, meta description, social image and noindex setting of each page and post from Yoast SEO, and the description of the website, the default social image and the logo from its settings. Yoast’s variables, such as %%title%% or %%sitename%%, are replaced with their values."
 msgstr "Übernimmt SEO-Titel, Meta-Beschreibung, Social-Media-Bild und noindex-Einstellung jeder Seite und jedes Beitrags aus Yoast SEO, sowie die Beschreibung der Website, das Standard-Social-Media-Bild und das Logo aus dessen Einstellungen. Variablen von Yoast wie %%title%% oder %%sitename%% werden durch ihre Werte ersetzt."
 
-#: src/Package/MigrationPage.php:114
+#: src/Package/MigrationPage.php:116
 msgid "Yoast’s data isn’t changed or deleted, so the migration can be repeated. Yoast SEO can still be active while it runs. Deactivate it afterwards."
 msgstr "Die Daten von Yoast werden weder geändert noch gelöscht, die Migration kann also wiederholt werden. Yoast SEO darf dabei noch aktiv sein. Deaktiviere es danach."
 
-#: src/Package/MigrationPage.php:117
+#: src/Package/MigrationPage.php:119
+msgid "Yoast SEO is not active. Its data is read directly from the database, so the migration also works without it."
+msgstr "Yoast SEO ist nicht aktiv. Seine Daten werden direkt aus der Datenbank gelesen, daher funktioniert die Migration auch ohne das Plugin."
+
+#: src/Package/MigrationPage.php:123
 msgid "There is no data from Yoast SEO in the database."
 msgstr "In der Datenbank gibt es keine Daten von Yoast SEO."
 
-#: src/Package/MigrationPage.php:124
+#: src/Package/MigrationPage.php:130
 msgid "Replace values which are already set in this plugin"
 msgstr "Werte ersetzen, die in diesem Plugin bereits gesetzt sind"
 
-#: src/Package/MigrationPage.php:128
-#: src/Package/MigrationPage.php:156
+#: src/Package/MigrationPage.php:134
+#: src/Package/MigrationPage.php:162
 msgid "Preview"
 msgstr "Vorschau"
 
-#: src/Package/MigrationPage.php:129
+#: src/Package/MigrationPage.php:135
 msgid "Migrate"
 msgstr "Migrieren"
 
-#: src/Package/MigrationPage.php:156
+#: src/Package/MigrationPage.php:162
 msgid "Result"
 msgstr "Ergebnis"
 
-#: src/Package/MigrationPage.php:159
+#: src/Package/MigrationPage.php:165
 msgid "Nothing found to copy."
 msgstr "Nichts zum Übernehmen gefunden."
 
-#: src/Package/MigrationPage.php:169
+#: src/Package/MigrationPage.php:175
 msgid "Not copied"
 msgstr "Nicht übernommen"
 
-#: src/Package/MigrationPage.php:196
+#: src/Package/MigrationPage.php:202
 msgctxt "Column of the migration report"
 msgid "Page or post"
 msgstr "Seite oder Beitrag"
 
-#: src/Package/MigrationPage.php:228
+#: src/Package/MigrationPage.php:234
 msgctxt "Column of the migration report"
 msgid "Setting"
 msgstr "Einstellung"
 
-#: src/Package/MigrationPage.php:229
+#: src/Package/MigrationPage.php:235
 msgctxt "Column of the migration report"
 msgid "Value"
 msgstr "Wert"
