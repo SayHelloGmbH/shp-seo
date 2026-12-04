@@ -1,0 +1,150 @@
+# Copyright (C) 2026 Say Hello GmbH
+# This file is distributed under the same license as the Say Hello SEO plugin.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-04T17:02:14+00:00\n"
+"Project-Id-Version: Say Hello SEO 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shp-seo\n"
+"X-Domain: shp-seo\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: shp-seo.php:4
+msgid "Say Hello SEO"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: shp-seo.php:5
+msgid "https://github.com/SayHelloGmbH/shp-seo"
+msgstr ""
+
+#. Description of the plugin
+#: shp-seo.php:6
+msgid "A lean SEO plugin: an SEO title, meta description and social image for each page, Open Graph tags and structured data for the website."
+msgstr ""
+
+#. Author of the plugin
+#: shp-seo.php:7
+msgid "Say Hello GmbH"
+msgstr ""
+
+#. Author URI of the plugin
+#: shp-seo.php:8
+msgid "https://sayhello.ch/"
+msgstr ""
+
+#: src/Package/Settings.php:58
+msgid "Description of the website"
+msgstr ""
+
+#: src/Package/Settings.php:59
+msgid "Default social image"
+msgstr ""
+
+#: src/Package/Settings.php:61
+msgid "Shown when a link to the website is shared, if the page has no social image and no featured image. Best at least 1200 × 630 pixels."
+msgstr ""
+
+#: src/Package/Settings.php:63
+msgid "Logo"
+msgstr ""
+
+#: src/Package/Settings.php:65
+msgid "The logo of the organisation in the structured data for search engines. A square image, at least 112 × 112 pixels. If empty, the site icon is used."
+msgstr ""
+
+#: src/Package/Settings.php:67
+msgid "Title of the front page"
+msgstr ""
+
+#: src/Package/Settings.php:92
+#: src/Package/Settings.php:93
+#: assets/scripts/editor.js:86
+msgid "SEO"
+msgstr ""
+
+#: src/Package/Settings.php:133
+msgid "The SEO title, description and social image of each page are set in the “SEO” panel of the page’s settings in the editor."
+msgstr ""
+
+#: src/Package/Settings.php:154
+msgid "The meta description of the front page, unless the front page has its own. Best between 120 and 160 characters."
+msgstr ""
+
+#: src/Package/Settings.php:175
+#: assets/scripts/editor.js:56
+#: assets/scripts/settings.js:18
+msgid "Choose image"
+msgstr ""
+
+#: src/Package/Settings.php:176
+msgid "Remove image"
+msgstr ""
+
+#: src/Package/Settings.php:191
+msgid "Add the tagline to the title of the front page"
+msgstr ""
+
+#: src/Package/Settings.php:192
+msgid "WordPress adds the tagline (Settings > General) to the title of the front page. This plugin leaves it out unless this is checked. An SEO title of the front page replaces the whole title."
+msgstr ""
+
+#. translators: %s: name of the other SEO plugin
+#: src/Plugin.php:119
+#, php-format
+msgid "Say Hello SEO does nothing while %s is active."
+msgstr ""
+
+#. translators: 1: number of characters, 2: recommended maximum
+#: assets/scripts/editor.js:25
+#, js-format
+msgid "%1$d of %2$d character"
+msgid_plural "%1$d of %2$d characters"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/scripts/editor.js:39
+msgid "Social image"
+msgstr ""
+
+#: assets/scripts/editor.js:41
+msgid "Shown when the page is shared. If empty, the featured image is used."
+msgstr ""
+
+#: assets/scripts/editor.js:42
+msgid "Shown when the page is shared. If empty, the default image from the SEO settings is used."
+msgstr ""
+
+#: assets/scripts/editor.js:56
+msgid "Replace image"
+msgstr ""
+
+#: assets/scripts/editor.js:57
+msgid "Remove"
+msgstr ""
+
+#: assets/scripts/editor.js:93
+msgid "SEO title"
+msgstr ""
+
+#: assets/scripts/editor.js:97
+msgid "Replaces the whole title in search results and in the browser tab. If empty, the title of the page and the name of the website are used."
+msgstr ""
+
+#: assets/scripts/editor.js:102
+msgid "Meta description"
+msgstr ""
+
+#: assets/scripts/editor.js:109
+msgid "Shown in search results and when the page is shared. Best between 120 and 160 characters."
+msgstr ""
+
+#: assets/scripts/settings.js:19
+msgid "Use this image"
+msgstr ""

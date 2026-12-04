@@ -1,0 +1,129 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Say Hello SEO 1.0.0\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: shp-seo\n"
+
+#. Plugin Name of the plugin
+#: shp-seo.php:4
+msgid "Say Hello SEO"
+msgstr "Say Hello SEO"
+
+#. Description of the plugin
+#: shp-seo.php:6
+msgid "A lean SEO plugin: an SEO title, meta description and social image for each page, Open Graph tags and structured data for the website."
+msgstr "Ein schlankes SEO-Plugin: SEO-Titel, Meta-Beschreibung und Social-Media-Bild für jede Seite, Open-Graph-Tags und strukturierte Daten für die Website."
+
+#: src/Package/Settings.php:58
+msgid "Description of the website"
+msgstr "Beschreibung der Website"
+
+#: src/Package/Settings.php:59
+msgid "Default social image"
+msgstr "Standard-Social-Media-Bild"
+
+#: src/Package/Settings.php:61
+msgid "Shown when a link to the website is shared, if the page has no social image and no featured image. Best at least 1200 × 630 pixels."
+msgstr "Wird angezeigt, wenn ein Link auf die Website geteilt wird und die Seite weder ein Social-Media-Bild noch ein Beitragsbild hat. Am besten mindestens 1200 × 630 Pixel."
+
+#: src/Package/Settings.php:63
+msgid "Logo"
+msgstr "Logo"
+
+#: src/Package/Settings.php:65
+msgid "The logo of the organisation in the structured data for search engines. A square image, at least 112 × 112 pixels. If empty, the site icon is used."
+msgstr "Das Logo der Organisation in den strukturierten Daten für Suchmaschinen. Ein quadratisches Bild, mindestens 112 × 112 Pixel. Wenn leer, wird das Website-Icon verwendet."
+
+#: src/Package/Settings.php:67
+msgid "Title of the front page"
+msgstr "Titel der Startseite"
+
+#: src/Package/Settings.php:92
+#: src/Package/Settings.php:93
+#: assets/scripts/editor.js:86
+msgid "SEO"
+msgstr "SEO"
+
+#: src/Package/Settings.php:133
+msgid "The SEO title, description and social image of each page are set in the “SEO” panel of the page’s settings in the editor."
+msgstr "SEO-Titel, Beschreibung und Social-Media-Bild jeder Seite werden im Editor im Bereich «SEO» der Seiteneinstellungen gesetzt."
+
+#: src/Package/Settings.php:154
+msgid "The meta description of the front page, unless the front page has its own. Best between 120 and 160 characters."
+msgstr "Die Meta-Beschreibung der Startseite, sofern die Startseite keine eigene hat. Am besten zwischen 120 und 160 Zeichen."
+
+#: src/Package/Settings.php:175
+#: assets/scripts/editor.js:56
+#: assets/scripts/settings.js:18
+msgid "Choose image"
+msgstr "Bild auswählen"
+
+#: src/Package/Settings.php:176
+msgid "Remove image"
+msgstr "Bild entfernen"
+
+#: src/Package/Settings.php:191
+msgid "Add the tagline to the title of the front page"
+msgstr "Untertitel im Titel der Startseite anzeigen"
+
+#: src/Package/Settings.php:192
+msgid "WordPress adds the tagline (Settings > General) to the title of the front page. This plugin leaves it out unless this is checked. An SEO title of the front page replaces the whole title."
+msgstr "WordPress ergänzt den Titel der Startseite um den Untertitel (Einstellungen > Allgemein). Dieses Plugin lässt ihn weg, ausser diese Option ist aktiviert. Ein SEO-Titel der Startseite ersetzt den ganzen Titel."
+
+#. translators: %s: name of the other SEO plugin
+#: src/Plugin.php:119
+#, php-format
+msgid "Say Hello SEO does nothing while %s is active."
+msgstr "Say Hello SEO ist ausgeschaltet, solange %s aktiv ist."
+
+#. translators: 1: number of characters, 2: recommended maximum
+#: assets/scripts/editor.js:25
+#, js-format
+msgid "%1$d of %2$d character"
+msgid_plural "%1$d of %2$d characters"
+msgstr[0] "%1$d von %2$d Zeichen"
+msgstr[1] "%1$d von %2$d Zeichen"
+
+#: assets/scripts/editor.js:39
+msgid "Social image"
+msgstr "Social-Media-Bild"
+
+#: assets/scripts/editor.js:41
+msgid "Shown when the page is shared. If empty, the featured image is used."
+msgstr "Wird angezeigt, wenn die Seite geteilt wird. Wenn leer, wird das Beitragsbild verwendet."
+
+#: assets/scripts/editor.js:42
+msgid "Shown when the page is shared. If empty, the default image from the SEO settings is used."
+msgstr "Wird angezeigt, wenn die Seite geteilt wird. Wenn leer, wird das Standardbild aus den SEO-Einstellungen verwendet."
+
+#: assets/scripts/editor.js:56
+msgid "Replace image"
+msgstr "Bild ersetzen"
+
+#: assets/scripts/editor.js:57
+msgid "Remove"
+msgstr "Entfernen"
+
+#: assets/scripts/editor.js:93
+msgid "SEO title"
+msgstr "SEO-Titel"
+
+#: assets/scripts/editor.js:97
+msgid "Replaces the whole title in search results and in the browser tab. If empty, the title of the page and the name of the website are used."
+msgstr "Ersetzt den ganzen Titel in Suchergebnissen und im Browser-Tab. Wenn leer, werden der Titel der Seite und der Name der Website verwendet."
+
+#: assets/scripts/editor.js:102
+msgid "Meta description"
+msgstr "Meta-Beschreibung"
+
+#: assets/scripts/editor.js:109
+msgid "Shown in search results and when the page is shared. Best between 120 and 160 characters."
+msgstr "Wird in Suchergebnissen und beim Teilen der Seite angezeigt. Am besten zwischen 120 und 160 Zeichen."
+
+#: assets/scripts/settings.js:19
+msgid "Use this image"
+msgstr "Dieses Bild verwenden"
