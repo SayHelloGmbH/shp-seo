@@ -1,0 +1,52 @@
+name: Release ZIP
+
+# Builds shp-seo.zip for each version tag, with the plugin in a folder
+# named shp-seo, and attaches it to a GitHub Release for that tag. The
+# ZIP can be uploaded under Plugins → Add New → Upload as it is.
+#
+# To build the ZIP for an existing tag, run the workflow by hand from the
+# Actions tab and enter the tag.
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Version tag to build the ZIP for, e.g. 1.8.0'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check the version header matches the tag
+        run: |
+          VERSION="$(git show "refs/tags/$TAG:shp-seo.php" | sed -n 's/^ \* Version: *//p' | tr -d '[:space:]')"
+          if [ "$VERSION" != "${TAG#v}" ]; then
+            echo "::error::The Version header in shp-seo.php at $TAG is '$VERSION', not '${TAG#v}'."
+            exit 1
+          fi
+
+      - name: Build the ZIP
+        run: git archive --format=zip --prefix=shp-seo/ -o shp-seo.zip "refs/tags/$TAG"
+
+      - name: Attach the ZIP to the release
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" shp-seo.zip --clobber
+          else
+            gh release create "$TAG" shp-seo.zip --verify-tag --title "$TAG" --generate-notes
+          fi

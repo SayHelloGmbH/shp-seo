@@ -1,15 +1,21 @@
 <?php
 
 /**
- * Removes the settings and the SEO fields of all pages and posts
+ * Removes the settings and the SEO fields of all pages and posts when the
+ * plugin is deleted in the admin. Uninstalling with WP-CLI
+ * (wp plugin uninstall) keeps the data. wp plugin delete doesn't run this
+ * file at all.
  */
 
 if (! defined('WP_UNINSTALL_PLUGIN')) {
 	exit;
 }
 
-delete_option('shp_seo');
+if (defined('WP_CLI') && WP_CLI) {
+	return;
+}
 
-delete_post_meta_by_key('_shp_seo_title');
-delete_post_meta_by_key('_shp_seo_description');
-delete_post_meta_by_key('_shp_seo_image');
+require_once __DIR__ . '/src/Plugin.php';
+require_once __DIR__ . '/src/Data.php';
+
+Shp\Seo\Data::delete();

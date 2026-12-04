@@ -51,8 +51,6 @@ class Editor
 				'description' => Plugin::META_DESCRIPTION,
 				'image' => Plugin::META_IMAGE,
 			],
-			'siteName' => html_entity_decode(get_bloginfo('name'), ENT_QUOTES),
-			'separator' => html_entity_decode(apply_filters('document_title_separator', '-'), ENT_QUOTES),
 		]);
 
 		wp_set_script_translations('shp-seo-editor', 'shp-seo', "{$this->path}languages");

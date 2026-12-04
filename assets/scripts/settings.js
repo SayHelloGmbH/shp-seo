@@ -1,9 +1,23 @@
 /**
- * Image fields on the settings page (Settings > SEO): choose an image from
- * the media library, or remove it. The attachment ID is kept in a hidden field.
+ * The settings page (Settings > SEO): shows the fields which apply to the
+ * chosen publisher and author, and the image fields (choose an image from
+ * the media library, or remove it; the attachment ID is kept in a hidden field).
  */
 (function ($, wp) {
 	const { __ } = wp.i18n;
+
+	// Fields which only apply to some choices: the name and website of the
+	// publisher, unless it is this website, and the name of a fixed author
+	const toggleFields = () => {
+		const publisher = $('input[name="shp_seo[publisher]"]:checked').val();
+		const author = $('input[name="shp_seo[author]"]:checked').val();
+
+		$('.shp-seo-if-publisher').toggle(publisher !== 'website');
+		$('.shp-seo-if-author').toggle(author === 'custom');
+	};
+
+	$('input[name="shp_seo[publisher]"], input[name="shp_seo[author]"]').on('change', toggleFields);
+	toggleFields();
 
 	$('[data-shp-seo-image]').each(function () {
 		const $field = $(this);
