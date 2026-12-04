@@ -8,7 +8,7 @@
  * Author URI:        https://sayhello.ch/
  * Text Domain:       shp-seo
  * Domain Path:       /languages
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.9
  * Requires PHP:      8.3
  * Tested up to:      7.1
