@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-04T17:24:33+00:00\n"
+"PO-Revision-Date: 2026-12-04T17:46:36+00:00\n"
 "POT-Creation-Date: 2026-12-04T17:06:22+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Say Hello SEO 1.0.0\n"
@@ -133,6 +133,38 @@ msgstr[1] "%d Beiträge haben in Yoast eine eigene kanonische URL. Dieses Plugin
 #: src/Migration/Yoast.php:431
 msgid "Yoast has SEO data for categories or tags. This plugin uses the description of the category or tag, so this data was not copied."
 msgstr "Yoast hat SEO-Daten für Kategorien oder Schlagwörter. Dieses Plugin verwendet die Beschreibung der Kategorie oder des Schlagworts, darum wurden diese Daten nicht übernommen."
+
+#: src/Package/Deactivation.php:115
+msgid "Deactivate Say Hello SEO"
+msgstr "Say Hello SEO deaktivieren"
+
+#: src/Package/Deactivation.php:116
+msgid "Should the SEO data be kept or deleted? Kept data is used again when the plugin is activated again."
+msgstr "Sollen die SEO-Daten behalten oder gelöscht werden? Behaltene Daten werden wieder verwendet, wenn das Plugin erneut aktiviert wird."
+
+#: src/Package/Deactivation.php:120
+msgid "The SEO data is the settings. No page or post has an SEO title, description or social image yet."
+msgstr "Die SEO-Daten sind die Einstellungen. Noch keine Seite und kein Beitrag hat einen SEO-Titel, eine Beschreibung oder ein Social-Media-Bild."
+
+#. translators: %d: number of pages and posts
+#: src/Package/Deactivation.php:124
+#, php-format
+msgid "The SEO data is the settings and the SEO title, description and social image of %d page or post."
+msgid_plural "The SEO data is the settings and the SEO title, description and social image of %d pages and posts."
+msgstr[0] "Die SEO-Daten sind die Einstellungen sowie SEO-Titel, Beschreibung und Social-Media-Bild von %d Seite oder Beitrag."
+msgstr[1] "Die SEO-Daten sind die Einstellungen sowie SEO-Titel, Beschreibung und Social-Media-Bild von %d Seiten und Beiträgen."
+
+#: src/Package/Deactivation.php:131
+msgid "Keep the SEO data and deactivate"
+msgstr "SEO-Daten behalten und deaktivieren"
+
+#: src/Package/Deactivation.php:132
+msgid "Delete the SEO data and deactivate"
+msgstr "SEO-Daten löschen und deaktivieren"
+
+#: src/Package/Deactivation.php:133
+msgid "Cancel"
+msgstr "Abbrechen"
 
 #: src/Package/MigrationPage.php:34
 #: src/Package/MigrationPage.php:35
@@ -283,7 +315,7 @@ msgid "Shown to search engines and social networks in the author and publisher t
 msgstr "Wird Suchmaschinen und sozialen Netzwerken in den Autor- und Herausgeber-Tags und in den strukturierten Daten jeder Seite angezeigt. Standardmässig ist die Website selbst Herausgeber und Autor."
 
 #. translators: %s: name of the other SEO plugin
-#: src/Plugin.php:125
+#: src/Plugin.php:128
 #, php-format
 msgid "Say Hello SEO does nothing while %s is active."
 msgstr "Say Hello SEO ist ausgeschaltet, solange %s aktiv ist."

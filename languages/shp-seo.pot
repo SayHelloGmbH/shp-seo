@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T17:24:33+00:00\n"
+"POT-Creation-Date: 2026-12-04T17:46:36+00:00\n"
 "Project-Id-Version: Say Hello SEO 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shp-seo\n"
 "X-Domain: shp-seo\n"
@@ -133,6 +133,38 @@ msgstr[1] ""
 
 #: src/Migration/Yoast.php:431
 msgid "Yoast has SEO data for categories or tags. This plugin uses the description of the category or tag, so this data was not copied."
+msgstr ""
+
+#: src/Package/Deactivation.php:115
+msgid "Deactivate Say Hello SEO"
+msgstr ""
+
+#: src/Package/Deactivation.php:116
+msgid "Should the SEO data be kept or deleted? Kept data is used again when the plugin is activated again."
+msgstr ""
+
+#: src/Package/Deactivation.php:120
+msgid "The SEO data is the settings. No page or post has an SEO title, description or social image yet."
+msgstr ""
+
+#. translators: %d: number of pages and posts
+#: src/Package/Deactivation.php:124
+#, php-format
+msgid "The SEO data is the settings and the SEO title, description and social image of %d page or post."
+msgid_plural "The SEO data is the settings and the SEO title, description and social image of %d pages and posts."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Package/Deactivation.php:131
+msgid "Keep the SEO data and deactivate"
+msgstr ""
+
+#: src/Package/Deactivation.php:132
+msgid "Delete the SEO data and deactivate"
+msgstr ""
+
+#: src/Package/Deactivation.php:133
+msgid "Cancel"
 msgstr ""
 
 #: src/Package/MigrationPage.php:34
@@ -284,7 +316,7 @@ msgid "Shown to search engines and social networks in the author and publisher t
 msgstr ""
 
 #. translators: %s: name of the other SEO plugin
-#: src/Plugin.php:125
+#: src/Plugin.php:128
 #, php-format
 msgid "Say Hello SEO does nothing while %s is active."
 msgstr ""

@@ -101,6 +101,8 @@ These post meta fields are protected, so they don't show in the Custom Fields bo
 	- translate `languages/shp-seo-de_DE.po`
 	- `wp i18n make-mo languages && wp i18n make-php languages && wp i18n make-json languages`
 
-## Uninstall
+## Deactivating and uninstalling
 
-Deleting the plugin removes its option and the SEO fields of all posts.
+- **Deactivating on the plugins screen:** a dialog asks whether to keep or delete the SEO data (the settings and the SEO fields of all posts). Keeping it is the default. Kept data is used again when the plugin is activated again.
+- **Deleting:** only the dialog's "Delete" button deletes data on deactivation. The request carries a nonce, and the user needs the `activate_plugins` capability. Bulk deactivation, WP-CLI and deactivating without JavaScript keep the data.
+- **Uninstalling:** deleting the plugin always removes its option and the SEO fields of all posts.

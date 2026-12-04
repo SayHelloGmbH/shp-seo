@@ -8,8 +8,7 @@ if (! defined('WP_UNINSTALL_PLUGIN')) {
 	exit;
 }
 
-delete_option('shp_seo');
+require_once __DIR__ . '/src/Plugin.php';
+require_once __DIR__ . '/src/Data.php';
 
-delete_post_meta_by_key('_shp_seo_title');
-delete_post_meta_by_key('_shp_seo_description');
-delete_post_meta_by_key('_shp_seo_image');
+Shp\Seo\Data::delete();

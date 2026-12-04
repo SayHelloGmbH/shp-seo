@@ -52,6 +52,8 @@ spl_autoload_register(function ($class) {
 	}
 });
 
+register_deactivation_hook(__FILE__, [Shp\Seo\Package\Deactivation::class, 'deactivate']);
+
 $shp_seo = new Shp\Seo\Plugin();
 $shp_seo->run(__FILE__);
 
