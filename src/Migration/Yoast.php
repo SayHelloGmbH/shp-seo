@@ -228,8 +228,10 @@ class Yoast
 	}
 
 	/**
-	 * A title which only repeats the default (page title, separator, name of
-	 * the website) is not copied, so that it follows changes to the page title.
+	 * The SEO title is only used in og:title, next to og:site_name, so the
+	 * name of the website at the end of Yoast's titles is removed. A title
+	 * which is then only the page title is not copied, so that it follows
+	 * changes to the page title.
 	 *
 	 * @param WP_Post $post
 	 * @param string $yoast_title
@@ -237,7 +239,7 @@ class Yoast
 	 */
 	private function migrateTitle(WP_Post $post, string $yoast_title): void
 	{
-		$title = $this->cleanText($this->replaceVariables($yoast_title, $post));
+		$title = $this->removeSiteName($this->cleanText($this->replaceVariables($yoast_title, $post)));
 		$status = null;
 
 		if ($title === '') {
@@ -494,7 +496,23 @@ class Yoast
 	}
 
 	/**
-	 * Is the title the same as the one WordPress makes from the page title?
+	 * Removes the name of the website from the end of a title: "Page – Site"
+	 * becomes "Page". A title which is only the name of the website is kept.
+	 *
+	 * @param string $title
+	 * @return string
+	 */
+	private function removeSiteName(string $title): string
+	{
+		$site_name = preg_quote(html_entity_decode(get_bloginfo('name'), ENT_QUOTES | ENT_HTML5, 'UTF-8'), '/');
+		$stripped = trim((string) preg_replace("/\\s*[-–—:·•*⋆|~«»<>]\\s*{$site_name}$/iu", '', $title));
+
+		return $stripped !== '' ? $stripped : $title;
+	}
+
+	/**
+	 * Is the title the same as the page title (or the name of the website on
+	 * the front page)?
 	 * Different separators count as the same.
 	 *
 	 * @param string $title
@@ -513,7 +531,7 @@ class Yoast
 		$site_name = get_bloginfo('name');
 		$is_front_page = get_option('show_on_front') === 'page' && (int) get_option('page_on_front') === $post->ID;
 
-		$default = $is_front_page ? $site_name : "{$post_title} - {$site_name}";
+		$default = $is_front_page ? $site_name : $post_title;
 
 		return $normalise($title) === $normalise($default);
 	}

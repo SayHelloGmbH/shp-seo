@@ -189,7 +189,7 @@ class Settings
 			esc_attr(Plugin::OPTION),
 			checked((bool) Plugin::setting('tagline_in_title'), true, false),
 			esc_html__('Add the tagline to the title of the front page', 'shp-seo'),
-			esc_html__('WordPress adds the tagline (Settings > General) to the title of the front page. This plugin leaves it out unless this is checked. An SEO title of the front page replaces the whole title.', 'shp-seo')
+			esc_html__('WordPress adds the tagline (Settings > General) to the title of the front page. This plugin leaves it out unless this is checked.', 'shp-seo')
 		);
 	}
 }

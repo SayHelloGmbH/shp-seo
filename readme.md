@@ -5,7 +5,7 @@ A lean SEO plugin for WordPress by Say Hello GmbH. It adds what WordPress core i
 ## What it does
 
 - **SEO panel in the editor:** each page, post and public custom post type gets an “SEO” panel in the document sidebar, with three fields:
-	- SEO title: replaces the whole `<title>`.
+	- SEO title: used in `og:title`. The `<title>` in the browser tab stays the title of the page.
 	- Meta description: has a character counter, and 120 to 160 characters is best.
 	- Social image.
 - **Meta description:** the page's own description. If it has none, the manual excerpt is used. The front page falls back to the description in the settings. Category and tag archives use the term description, and author archives use the biography.
@@ -63,7 +63,7 @@ These post meta fields are protected, so they don't show in the Custom Fields bo
 ## Filters
 
 - `shp_seo_post_types` (`string[]`): the post types with SEO fields. Default: all public post types except attachments.
-- `shp_seo_title` (`string $title, ?WP_Post $post`): the SEO title used in the `<title>` tag and in `og:title`. For example, use it to remove placeholder characters.
+- `shp_seo_title` (`string $title, ?WP_Post $post`): the title used in `og:title`. For example, use it to remove placeholder characters.
 - `shp_seo_description` (`string $description, ?WP_Post $post`): the meta description.
 - `shp_seo_image_id` (`int $image_id, ?WP_Post $post`): the attachment ID of the social image.
 - `shp_seo_image_size` (`string`): the image size used for `og:image`. Default: `large`.

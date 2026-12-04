@@ -8,9 +8,13 @@ use WP_Term;
 use WP_User;
 
 /**
- * The output in the <head> of the front end: the document title, the meta
- * description, Open Graph and X (Twitter) tags, and the structured data
- * (JSON-LD) of the website and organisation on the front page.
+ * The output in the <head> of the front end: the meta description, Open
+ * Graph and X (Twitter) tags, and the structured data (JSON-LD) of the
+ * website and organisation on the front page.
+ *
+ * The SEO title is only used in og:title. The <title> element, which the
+ * browser shows in the tab, stays as WordPress makes it (without the tagline
+ * on the front page, unless switched on in the settings).
  *
  * WordPress core already outputs the canonical URL, the robots meta tag and
  * the XML sitemaps, so this plugin doesn't.
@@ -24,30 +28,8 @@ class Head
 
 	public function run(): void
 	{
-		add_filter('pre_get_document_title', [$this, 'documentTitle'], 20);
 		add_filter('document_title_parts', [$this, 'removeTagline'], 20);
 		add_action('wp_head', [$this, 'printTags'], 2);
-	}
-
-	/**
-	 * The SEO title of a page replaces the whole document title
-	 *
-	 * @param string $title
-	 * @return string
-	 */
-	public function documentTitle($title)
-	{
-		$post = $this->queriedPost();
-
-		if ($post) {
-			$seo_title = trim((string) get_post_meta($post->ID, Plugin::META_TITLE, true));
-
-			if ($seo_title !== '') {
-				return esc_html(apply_filters('shp_seo_title', $seo_title, $post));
-			}
-		}
-
-		return $title;
 	}
 
 	/**

@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-04T17:24:30+00:00\n"
+"PO-Revision-Date: 2026-12-04T17:24:32+00:00\n"
 "POT-Creation-Date: 2026-12-04T17:06:22+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Say Hello SEO 1.0.0\n"
@@ -92,16 +92,16 @@ msgstr "Standard-Social-Media-Bild"
 msgid "Logo"
 msgstr "Logo"
 
-#: src/Migration/Yoast.php:342
+#: src/Migration/Yoast.php:344
 msgid "The SEO title of the front page (a list of posts) was not copied: this plugin uses the name of the website there."
 msgstr "Der SEO-Titel der Startseite (eine Liste von Beiträgen) wurde nicht übernommen: Dieses Plugin verwendet dort den Namen der Website."
 
-#: src/Migration/Yoast.php:366
+#: src/Migration/Yoast.php:368
 msgid "Settings"
 msgstr "Einstellungen"
 
 #. translators: %d: number of posts
-#: src/Migration/Yoast.php:391
+#: src/Migration/Yoast.php:393
 #, php-format
 msgid "%d post is set to noindex in Yoast. This plugin leaves that to WordPress and the theme: set it there again."
 msgid_plural "%d posts are set to noindex in Yoast. This plugin leaves that to WordPress and the theme: set them there again."
@@ -109,14 +109,14 @@ msgstr[0] "%d Beitrag ist in Yoast auf noindex gesetzt. Dieses Plugin überläss
 msgstr[1] "%d Beiträge sind in Yoast auf noindex gesetzt. Dieses Plugin überlässt das WordPress und dem Theme: Setze sie dort neu."
 
 #. translators: %d: number of posts
-#: src/Migration/Yoast.php:399
+#: src/Migration/Yoast.php:401
 #, php-format
 msgid "%d post has its own canonical URL in Yoast. This plugin uses the URL WordPress gives the post."
 msgid_plural "%d posts have their own canonical URL in Yoast. This plugin uses the URL WordPress gives each post."
 msgstr[0] "%d Beitrag hat in Yoast eine eigene kanonische URL. Dieses Plugin verwendet die URL, die WordPress dem Beitrag gibt."
 msgstr[1] "%d Beiträge haben in Yoast eine eigene kanonische URL. Dieses Plugin verwendet die URL, die WordPress jedem Beitrag gibt."
 
-#: src/Migration/Yoast.php:405
+#: src/Migration/Yoast.php:407
 msgid "Yoast has SEO data for categories or tags. This plugin uses the description of the category or tag, so this data was not copied."
 msgstr "Yoast hat SEO-Daten für Kategorien oder Schlagwörter. Dieses Plugin verwendet die Beschreibung der Kategorie oder des Schlagworts, darum wurden diese Daten nicht übernommen."
 
@@ -207,8 +207,8 @@ msgid "Add the tagline to the title of the front page"
 msgstr "Untertitel im Titel der Startseite anzeigen"
 
 #: src/Package/Settings.php:192
-msgid "WordPress adds the tagline (Settings > General) to the title of the front page. This plugin leaves it out unless this is checked. An SEO title of the front page replaces the whole title."
-msgstr "WordPress ergänzt den Titel der Startseite um den Untertitel (Einstellungen > Allgemein). Dieses Plugin lässt ihn weg, ausser diese Option ist aktiviert. Ein SEO-Titel der Startseite ersetzt den ganzen Titel."
+msgid "WordPress adds the tagline (Settings > General) to the title of the front page. This plugin leaves it out unless this is checked."
+msgstr "WordPress ergänzt den Titel der Startseite um den Untertitel (Einstellungen > Allgemein). Dieses Plugin lässt ihn weg, ausser diese Option ist aktiviert."
 
 #. translators: %s: name of the other SEO plugin
 #: src/Plugin.php:125
@@ -245,8 +245,8 @@ msgid "Remove"
 msgstr "Entfernen"
 
 #: assets/scripts/editor.js:97
-msgid "Replaces the whole title in search results and in the browser tab. If empty, the title of the page and the name of the website are used."
-msgstr "Ersetzt den ganzen Titel in Suchergebnissen und im Browser-Tab. Wenn leer, werden der Titel der Seite und der Name der Website verwendet."
+msgid "Used by search engines and social networks (Open Graph). Not shown to visitors: the browser tab keeps the title of the page. If empty, the title of the page is used."
+msgstr "Wird von Suchmaschinen und sozialen Netzwerken verwendet (Open Graph). Für Besucher nicht sichtbar: Der Browser-Tab zeigt weiterhin den Titel der Seite. Wenn leer, wird der Titel der Seite verwendet."
 
 #: assets/scripts/editor.js:109
 msgid "Shown in search results and when the page is shared. Best between 120 and 160 characters."

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T17:24:30+00:00\n"
+"POT-Creation-Date: 2026-12-04T17:24:32+00:00\n"
 "Project-Id-Version: Say Hello SEO 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shp-seo\n"
 "X-Domain: shp-seo\n"
@@ -93,16 +93,16 @@ msgstr ""
 msgid "Logo"
 msgstr ""
 
-#: src/Migration/Yoast.php:342
+#: src/Migration/Yoast.php:344
 msgid "The SEO title of the front page (a list of posts) was not copied: this plugin uses the name of the website there."
 msgstr ""
 
-#: src/Migration/Yoast.php:366
+#: src/Migration/Yoast.php:368
 msgid "Settings"
 msgstr ""
 
 #. translators: %d: number of posts
-#: src/Migration/Yoast.php:391
+#: src/Migration/Yoast.php:393
 #, php-format
 msgid "%d post is set to noindex in Yoast. This plugin leaves that to WordPress and the theme: set it there again."
 msgid_plural "%d posts are set to noindex in Yoast. This plugin leaves that to WordPress and the theme: set them there again."
@@ -110,14 +110,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of posts
-#: src/Migration/Yoast.php:399
+#: src/Migration/Yoast.php:401
 #, php-format
 msgid "%d post has its own canonical URL in Yoast. This plugin uses the URL WordPress gives the post."
 msgid_plural "%d posts have their own canonical URL in Yoast. This plugin uses the URL WordPress gives each post."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Migration/Yoast.php:405
+#: src/Migration/Yoast.php:407
 msgid "Yoast has SEO data for categories or tags. This plugin uses the description of the category or tag, so this data was not copied."
 msgstr ""
 
@@ -208,7 +208,7 @@ msgid "Add the tagline to the title of the front page"
 msgstr ""
 
 #: src/Package/Settings.php:192
-msgid "WordPress adds the tagline (Settings > General) to the title of the front page. This plugin leaves it out unless this is checked. An SEO title of the front page replaces the whole title."
+msgid "WordPress adds the tagline (Settings > General) to the title of the front page. This plugin leaves it out unless this is checked."
 msgstr ""
 
 #. translators: %s: name of the other SEO plugin
@@ -246,7 +246,7 @@ msgid "Remove"
 msgstr ""
 
 #: assets/scripts/editor.js:97
-msgid "Replaces the whole title in search results and in the browser tab. If empty, the title of the page and the name of the website are used."
+msgid "Used by search engines and social networks (Open Graph). Not shown to visitors: the browser tab keeps the title of the page. If empty, the title of the page is used."
 msgstr ""
 
 #: assets/scripts/editor.js:109

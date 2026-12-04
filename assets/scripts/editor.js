@@ -79,7 +79,7 @@
 		const set = (key, value) => setMeta({ ...meta, [key]: value });
 		const title = meta[META.title] || '';
 		const description = meta[META.description] || '';
-		const defaultTitle = `${postTitle.replace(/~/g, '')} ${settings.separator} ${settings.siteName}`;
+		const defaultTitle = postTitle.replace(/~/g, '');
 
 		return el(
 			PluginDocumentSettingPanel,
@@ -94,7 +94,7 @@
 					value: title,
 					placeholder: defaultTitle,
 					onChange: (value) => set(META.title, value),
-					help: __('Replaces the whole title in search results and in the browser tab. If empty, the title of the page and the name of the website are used.', 'shp-seo'),
+					help: __('Used by search engines and social networks (Open Graph). Not shown to visitors: the browser tab keeps the title of the page. If empty, the title of the page is used.', 'shp-seo'),
 				}),
 				el('div', { style: { height: '16px' } }),
 				el(TextareaControl, {
