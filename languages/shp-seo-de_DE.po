@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-04T18:16:39+00:00\n"
+"PO-Revision-Date: 2026-12-04T18:13:55+00:00\n"
 "POT-Creation-Date: 2026-12-04T17:06:22+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Say Hello SEO 1.1.0\n"
@@ -365,11 +365,21 @@ msgstr "Ergänzt die Listen der Seiten, Beiträge und weiteren Inhaltstypen mit 
 msgid "Shown to search engines and social networks in the author and publisher tags and in the structured data of each page. By default, the website itself is the publisher and the author."
 msgstr "Wird Suchmaschinen und sozialen Netzwerken in den Autor- und Herausgeber-Tags und in den strukturierten Daten jeder Seite angezeigt. Standardmässig ist die Website selbst Herausgeber und Autor."
 
-#. translators: %s: name of the other SEO plugin
-#: src/Plugin.php:133
+#. translators: %s: name(s) of the other SEO plugin(s)
+#: src/Plugin.php:165
 #, php-format
-msgid "Say Hello SEO does nothing while %s is active."
-msgstr "Say Hello SEO ist ausgeschaltet, solange %s aktiv ist."
+msgid "Say Hello SEO and %s are both active. Only one SEO plugin should be active, so the features of Say Hello SEO are suppressed. Deactivate one of them."
+msgid_plural "Say Hello SEO, %s are all active. Only one SEO plugin should be active, so the features of Say Hello SEO are suppressed. Deactivate all but one of them."
+msgstr[0] "Say Hello SEO und %s sind beide aktiv. Es sollte nur ein SEO-Plugin aktiv sein, darum sind die Funktionen von Say Hello SEO unterdrückt. Deaktiviere eines der beiden."
+msgstr[1] "Say Hello SEO, %s sind alle aktiv. Es sollte nur ein SEO-Plugin aktiv sein, darum sind die Funktionen von Say Hello SEO unterdrückt. Deaktiviere alle bis auf eines."
+
+#: src/Plugin.php:180
+msgid "Copy the SEO data from Yoast SEO first"
+msgstr "Zuerst die SEO-Daten aus Yoast SEO übernehmen"
+
+#: src/Plugin.php:183
+msgid "Go to the plugins"
+msgstr "Zu den Plugins"
 
 #: src/Updater.php:182
 msgid "The update could not be moved into the plugin folder."

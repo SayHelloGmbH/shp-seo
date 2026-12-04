@@ -26,7 +26,7 @@ A lean SEO plugin for WordPress by Say Hello GmbH. It adds what WordPress core i
 
 These are left to WordPress core: the canonical URL, the robots meta tag (`wp_robots`) and the XML sitemaps (`wp-sitemap.xml`).
 
-If Yoast SEO, Rank Math, All in One SEO, SEOPress or The SEO Framework is active, this plugin does nothing and shows a notice on the plugins screen. The only exception is the migration from Yoast.
+If another well-known SEO plugin is active (Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework, Slim SEO, Squirrly SEO, SmartCrawl or WP Meta SEO), the features of this plugin are suppressed, and an error notice is shown on all admin screens to users who can manage plugins. If Yoast SEO is one of them, the notice links to the migration. The migration, the WP-CLI command and the deactivation dialog keep working. The list can be changed with the `shp_seo_other_seo_plugins` filter.
 
 ## Settings
 
@@ -88,6 +88,7 @@ The first time it runs, the plugin copies the setting `_sht_exclude_from_search`
 - `shp_seo_open_graph` (`array $tags, array $data`): the Open Graph tags as `property => content`. A tag with empty content is left out.
 - `shp_seo_publisher` (`array $publisher`): the publisher, with `type` (`Organization` or `Person`), `id`, `name` and `url`.
 - `shp_seo_author` (`?array $author, WP_Post $post`): the author of a page or post, with `id`, `name` and `url`. Return null for no author.
+- `shp_seo_other_seo_plugins` (`array $plugins`): the SEO plugins which suppress the features of this plugin, as `name => [constant, [plugin files]]`.
 - `shp_seo_legacy_exclude_meta_key` (`string`): the meta key of the old setting which is copied once. Default: `_sht_exclude_from_search`.
 - `shp_seo_schema` (`array $schema`): the JSON-LD. Return an empty array to leave it out.
 
